@@ -86,3 +86,11 @@ html[lang="en"] .ent li{grid-template-columns:7em 1fr}
 html[lang="en"] h3{padding-left:124px}
 @media(max-width:600px){.language-switch{margin-bottom:12px}html[lang="en"] .now li,html[lang="en"] .ent li{grid-template-columns:1fr}html[lang="en"] h3{padding-left:0}}
 @media print{.language-switch{display:none!important}html[lang="en"] .now li,html[lang="en"] .ent li{grid-template-columns:6em 1fr}html[lang="en"] h3{padding-left:0}}
+
+html[lang="en"]{scroll-padding-top:110px}
+html[lang="en"] .now li{grid-template-columns:7.8em 1fr}
+html[lang="en"] .now b,html[lang="en"] .yr{white-space:nowrap}
+html[lang="en"] .ent li{grid-template-columns:7.6em 1fr}
+html[lang="en"] h3{padding-left:134px}
+@media(max-width:600px){html[lang="en"]{scroll-padding-top:56px}html[lang="en"] .now li,html[lang="en"] .ent li{grid-template-columns:1fr}html[lang="en"] h3{padding-left:0}}
+@media print{html[lang="en"] .now li,html[lang="en"] .ent li{grid-template-columns:7em 1fr}html[lang="en"] h3{padding-left:0}}
