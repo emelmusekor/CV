@@ -70,3 +70,19 @@ footer p{margin:0}
  .head,.ent li,footer{border-color:#999}
  footer{margin-top:20pt}
 }
+
+/* Localised CV editions */
+.language-switch{display:flex;justify-content:flex-end;gap:0;margin-bottom:16px;align-items:center;font-size:13px;line-height:1.4}
+.language-switch a{padding:7px 13px;border:1px solid #bcbcbc;text-decoration:none;color:var(--mute);min-height:34px;display:inline-flex;align-items:center}
+.language-switch a:first-child{border-right:0;border-radius:4px 0 0 4px}
+.language-switch a:last-child{border-radius:0 4px 4px 0}
+.language-switch a[aria-current="page"]{background:var(--ink);color:white;border-color:var(--ink)}
+.language-switch a:hover:not([aria-current="page"]){background:#f2f2f2;color:var(--ink)}
+.language-switch a:focus-visible{outline:2px solid #555;outline-offset:2px}
+.academic-links{margin-top:4px}
+html[lang="en"] body{word-break:normal}
+html[lang="en"] .now li{grid-template-columns:7.4em 1fr}
+html[lang="en"] .ent li{grid-template-columns:7em 1fr}
+html[lang="en"] h3{padding-left:124px}
+@media(max-width:600px){.language-switch{margin-bottom:12px}html[lang="en"] .now li,html[lang="en"] .ent li{grid-template-columns:1fr}html[lang="en"] h3{padding-left:0}}
+@media print{.language-switch{display:none!important}html[lang="en"] .now li,html[lang="en"] .ent li{grid-template-columns:6em 1fr}html[lang="en"] h3{padding-left:0}}
