@@ -86,10 +86,11 @@ b{font-weight:600}
 .film{display:grid;grid-template-columns:calc(var(--u)*4) calc(var(--u)*12 + 1px) minmax(0,1fr);margin-top:calc(var(--u)*2)}
 .film h2,.name-s{font:700 27px/1.35 var(--buri);letter-spacing:-.01em}
 .film h2{padding-right:12px}
+.name-s{text-wrap:balance}
 .reel{display:block;width:calc(var(--u)*12 + 1px);height:calc(var(--u)*15 + 1px);cursor:pointer}
 .note{display:flex;flex-direction:column;padding-left:calc(var(--u)*.5)}
 .vols{margin-top:14px;font-size:17px;font-weight:500}
-.vols li{display:flex;gap:.75em;padding:4px 0;line-height:1.5}
+.vols li{display:flex;gap:.75em;padding:4px 0;line-height:1.5;text-wrap:balance}
 .vols span{flex:none;color:var(--soft);font-weight:400}
 .by{margin-top:10px;color:var(--soft)}
 .ctl{display:flex;align-items:flex-end;gap:calc(var(--u)*.5);margin-top:auto}

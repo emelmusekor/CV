@@ -588,9 +588,9 @@ export const film = {
   name: ['데이터로 학습한다는 착각', 'The Illusion of Learning from Data'],
   label: ['컴퓨터를 구합니다, 소리 없는 영상 1분 15초', 'A Computer Wanted, silent film, 1 minute 15 seconds'],
   src: ['film/computer-ko', 'film/computer-en'],
-  at: [[0, 5.75, 14.43, 21.88, 30.16, 37.58, 47.67, 55.65, 64.67, 71.02], []],
+  at: [[0, 5.75, 14.43, 21.88, 30.16, 37.58, 47.67, 55.65, 64.67, 71.02], [0, 5.75, 14.37, 21.88, 30.31, 37.69, 47.64, 55.36, 64.48, 70.89]],
   pages: [
-    ['1892년 뉴욕타임스 공고. 컴퓨터는 사람의 직업이었습니다.', 'A notice in The New York Times, 1892. Computer was a job for people.'],
+    ['1892년 뉴욕타임스 공고. 컴퓨터는 사람의 직업이었습니다.', 'A notice in The New York Times, 1892. Computer was a job held by people.'],
     ['1936년 튜링. 표 네 줄이면 0과 1을 번갈아 계속 씁니다.', 'Turing, 1936. Four lines of a table write 0 and 1 in turn, without end.'],
     ['1936년 튜링. 이제 이 컴퓨터의 일을 할 기계를 만들 수 있다. 여기 적힌 컴퓨터도 사람입니다.', 'Turing, 1936. We may now construct a machine to do the work of this computer. This computer is a person too.'],
     ['1950년 튜링. 사람인 척하는 기계는 덧셈도 일부러 틀리게 합니다.', 'Turing, 1950. A machine posing as a person gets a sum wrong on purpose.'],
