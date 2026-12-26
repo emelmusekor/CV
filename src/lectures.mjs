@@ -75,6 +75,7 @@ export const lectures = [
   { y: 2024, d: '07-18 08-20 10-22', t: ['캔바와 미리캔버스', 'Canva and Miricanvas'], p: ['상아초, 대정초, 십정초', 'Sanga, Daejeong and Sipjeong Elementary Schools'] },
   { y: 2024, d: '08-06', t: ['BIKO 플랫폼 활용 실습', 'Using the BIKO platform'], p: ['BIKO 교원 연수, 넥슨 판교 사옥', 'BIKO teacher course, Nexon, Pangyo'] },
   { y: 2024, d: '08-08', t: ['그래봤자 학교, 그래도 학교', 'Only a school, still a school'], p: ['교실혁명 컨퍼런스, 교육부·한국교육학술정보원, 대구 엑스코', 'Classroom Revolution Conference, Ministry of Education and KERIS, EXCO Daegu'], r: ['발표', 'Talk'] },
+  { y: 2024, d: '08-17', t: ['신나는 국악 놀이터', 'A playground of traditional Korean music'], p: ['초1 맞춤형 늘봄학교 강사 연수, 경인교육대학교', 'Course for after-school instructors, Gyeongin National University of Education'] },
   { y: 2024, d: '09-28', t: ['AI 디지털교과서 활용을 위한 역량 강화', 'Getting ready for AI digital textbooks'], p: ['인천대학교 영어교육과 특강', 'Lecture, Department of English Education, Incheon National University'] },
   { y: 2024, d: '10-19', t: ['생성 AI의 교과 활용', 'Generative AI in school subjects'], p: ['지역과 함께 성장하는 SW·AI교육 직무연수, 인천광역시교육청교육과학정보원', 'Software and AI education course, Incheon Institute of Education, Science and Information'] },
   { y: 2024, d: '10-21 11-04 11-06 11-13 11-20 11-27', t: ['AI 디지털교과서 교원 연수', 'AI digital textbooks, teacher training'], p: ['구월초, 대정초, 서화초, 부평동초, 주원초, 상인천초', 'Guwol, Daejeong, Seohwa, Bupyeongdong, Juwon and Sangincheon Elementary Schools'] },
@@ -126,6 +127,7 @@ export const lectures = [
   { y: 2023, d: '12-26 12-27', t: ['늘봄 강사 사전 워크숍: 디지털 그림일기, AI와 디지털 아트', 'Workshop for after-school instructors: digital picture diaries, AI and digital art'], p: ['경인교육대학교', 'Gyeongin National University of Education'] },
 
   // ───────────── 2022
+  { y: 2022, d: '01-26', t: ['초등학교는 컴퓨터과학을 싫어해?', 'Does primary school dislike computer science?'], p: ['Microsoft Computer Science Curriculum Toolkit 활용 방안 세미나, CT교사연구회', 'Seminar on the Microsoft Computer Science Curriculum Toolkit'], r: ['발표', 'Talk'] },
   { y: 2022, d: '02-14', t: ['메타버스 강사단 연수', 'Metaverse course for instructors'], p: ['해원중', 'Haewon Middle School'] },
   { y: 2022, d: '03-29 03-30 04-04 04-06 04-07 04-08', t: ['유튜브 활용과 인공지능 기초', 'Using YouTube, and the basics of AI'], p: ['경기도 디지털배움터, 온라인', 'Gyeonggi Digital Learning Centre, online'] },
   { y: 2022, d: '04-02 04-09 04-23 05-14', t: ['정보영재 SW 수업', 'Software classes for gifted pupils'], p: ['성균관대학교 영재교육원', 'Gifted Education Centre, Sungkyunkwan University'] },
@@ -146,7 +148,7 @@ export const lectures = [
   { y: 2022, d: '12-14 12-19', t: ['찾아가는 과학 교원 연수', 'Visiting science course for teachers'], p: ['상인천초, 만월초', 'Sangincheon and Manwol Elementary Schools'] },
   { y: 2022, d: '10-28 10-29', t: ['게임으로 배우는 디지털리터러시 수업', 'Digital literacy lessons through games'], p: ['한국콘텐츠진흥원 게임리터러시 교원 연수', 'Game literacy course for teachers, Korea Creative Content Agency'] },
   { y: 2022, d: '11-03', t: ['유퀴즈? 온더코딩! 인공지능, 알고리즘, 정보과학', 'AI, algorithms and computer science'], p: ['영선초', 'Yeongseon Elementary School'] },
-  { y: 2022, d: '11-15 11-22', t: ['SW 동아리 수업', 'Software club classes'], p: ['석천초', 'Seokcheon Elementary School'] },
+  { y: 2022, d: '11-15 11-22', t: ['우리 같이 게임 만들어 볼래? SW 동아리 수업', 'Shall we make a game together? Software club classes'], p: ['석천초', 'Seokcheon Elementary School'] },
   { y: 2022, d: '12-13', t: ['실전! 학교 전산 유지보수', 'Maintaining school computers and networks'], p: ['전산실무사 연수, 송도', 'Training for school IT staff, Songdo'] },
   { y: 2022, d: '12-17', t: ['에듀테크교육 나눔의 날 토크콘서트', 'EdTech sharing day, talk concert'], p: ['인천광역시교육청, 경인교육대학교', 'Incheon Metropolitan City Office of Education, Gyeongin National University of Education'], r: ['발표, 패널', 'Speaker, panellist'] },
 
@@ -198,6 +200,7 @@ export const lectures = [
   { y: 2019, d: '08-24', t: ['초등 정보(SW)영재 지도 및 평가 사례', 'Teaching and assessing gifted software pupils'], p: ['SW영재학급 워크숍, 한국과학창의재단, 대전', 'KOFAC workshop, Daejeon'], r: ['사례 발표', 'Case talk'] },
   { y: 2019, d: '10-07', t: ['초등 저학년을 위한 컴퓨팅 사고력 수업 설계', 'Computational thinking lessons for the early primary years'], p: ['글로벌 SW교육 컨퍼런스 수업콘서트, 교육부·한국과학창의재단', 'Global Software Education Conference, Ministry of Education and KOFAC'], r: ['발표', 'Talk'] },
   { y: 2019, d: '10-14', t: ['비버챌린지 연수', 'Bebras Challenge course'], p: ['인천남부초', 'Incheon Nambu Elementary School'] },
+  { y: 2019, d: '10-17', t: ['디버깅 워크숍', 'Workshop on debugging'], r: ['발표', 'Talk'] },
   { y: 2019, d: '10-19', t: ['비버챌린지 캠프', 'Bebras Challenge camp'], p: ['파주 지혜의숲', 'Forest of Wisdom, Paju'] },
   { y: 2019, d: '10-24 10-25 10-26', t: ['비버챌린지로 배우는 정보과학', 'Computer science through the Bebras Challenge'], p: ['대한민국 교육기부 박람회, 킨텍스', 'Korea Education Donation Fair, KINTEX'] },
   { y: 2019, d: '11-23', t: ['SW창의융합축제 강연', 'Talk at the Software Creativity Festival'], p: ['인천 SW미래채움', 'Incheon SW Mirae Chaeum'] },

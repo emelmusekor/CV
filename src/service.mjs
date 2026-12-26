@@ -56,6 +56,7 @@ export const services = [
   { y: 2025, d: '07-15', t: ['늘봄 지원 강사 2차 면접', 'Second-round interviews of after-school instructors'], r: interview },
   { y: 2025, d: '07-03', t: ['시도 맞춤형 디지털튜터 운영학교 컨설팅', 'Consultancy for schools with digital tutors'], p: ['한국과학창의재단, 인천', 'KOFAC, Incheon'], r: consult },
   { y: 2025, d: '05-24', t: ['디지털새싹 「뚝딱뚝딱 스마트 체육교실 메이커」', 'Digital Saessak programme “Smart PE Class Makers”'], p: ['에프엔제이', 'FNJ'], r: advise },
+  { y: 2025, d: '04-28 07-14', t: ['항공교육 교안과 학생 교재', 'Lesson plans and pupil books on aviation'], p: ['국립항공박물관, 에프엔제이', 'National Aviation Museum, FNJ'], r: review },
   { y: 2025, d: '04-25', t: ['글로컬 문제해결 교수학습자료', 'Teaching materials on glocal problem solving'], p: ice, r: ['검토위원', 'Reviewer'] },
   { y: 2025, d: '02-26 05-29', t: ['인천 늘봄학교 강사 컨설팅', 'Consultancy for after-school instructors in Incheon'], p: ['인천광역시 늘봄학교', 'Incheon after-school programme'], r: consult },
   { y: 2025, d: '02-11 02-12', t: ['인천 SW미래채움 강사 선발 서류평가', 'Selection of instructors for Incheon Mirae Chaeum'], p: itp, r: assess },
@@ -82,17 +83,20 @@ export const services = [
   { y: 2023, d: '08-17 12-20', t: ['인천 SW미래채움 강사협동조합 지원사업 선정·최종평가', 'Selection and final assessment of Incheon Mirae Chaeum instructor cooperatives'], p: itp, r: assess },
   { y: 2023, d: '07-14 08-29', t: ['시도교육청 디지털 문제해결센터 컨설팅', 'Consultancy for digital support centres at offices of education'], p: ['한국과학창의재단, 인천광역시교육청교육과학정보원', 'KOFAC, Incheon Institute of Education, Science and Information'], r: consult },
   { y: 2023, d: '04-13 12-20', t: ['서·논술형 평가', 'Constructed-response assessment'], p: ice, r: support },
+  { y: 2023, d: '03-29 04-05', t: ['Code.org 「CS Fundamentals」 한국어 번역', 'Korean translation of Code.org CS Fundamentals'], r: ['번역 검수', 'Proofreader'] },
 
   // ───────── 2022
   { y: 2022, d: '12-19', t: ['비버 코딩 플랫폼 BIKO 시범 적용', 'Trial of the BIKO online judge'], p: ['한국비버챌린지', 'Bebras Korea'], r: advise },
   { y: 2022, d: '11-24 11-30', t: ['초등 문화다양성 교재·지도서', 'Textbook and teacher’s guide on cultural diversity'], p: ['서울대학교 산학협력단', 'Seoul National University R&DB Foundation'], r: review },
   { y: 2022, d: '11-20 12-07', t: ['AI·디지털 교사연수 모형 개발 델파이 조사', 'Delphi study on a model for AI and digital teacher training'], r: panel },
+  { y: 2022, d: '11-09 11-19', t: ['코딩교육 전면화 TF', 'Task force on coding education for all pupils'], p: ice, r: ['참여', 'Member'] },
   { y: 2022, d: '11-09 11-18', t: ['AI교육 선도학교 컨설팅', 'Consultancy for AI education leading schools'], p: ['마전초, 작전초, 선학초', 'Majeon, Jakjeon and Seonhak Elementary Schools, Incheon'], r: consult },
   { y: 2022, d: '11-04 12-03', t: ['학교 문화예술교육 「예술로 탐구생활」 1권역', 'School arts education project, region 1'], p: ['상명대학교 산학협력단', 'Sangmyung University'], r: ['전문가 멘토', 'Expert mentor'] },
   { y: 2022, d: '10-28 11-02', t: ['인천 학생 SW해커톤 챌린지', 'Incheon Student Software Hackathon'], p: ['인천재능고, 인천가좌중', 'Incheon Jaeneung High School, Incheon Gajwa Middle School'], r: mentor },
-  { y: 2022, d: '10-27', t: ['에듀테크 서비스 「코딩트리」', 'Educational technology service “Coding Tree”'], p: ['에듀테크배움터', 'EdTech learning centre'], r: review },
+  { y: 2022, d: '10-27', t: ['에듀테크 서비스 「코드트리」', 'Educational technology service “Codetree”'], p: ['에듀테크배움터', 'EdTech learning centre'], r: review },
   { y: 2022, d: '10-14', t: ['콜롬비아 교원 초청연수 토론', 'Discussion with visiting teachers from Colombia'], p: ice, r: ['사회', 'Moderator'] },
   { y: 2022, d: '10', t: ['ISTE AI 교재 컴퓨터과학 부분 번역본', 'Korean translation of ISTE AI materials, computer science part'], p: ['한국교원대학교 연구팀', 'Korea National University of Education'], r: review },
+  { y: 2022, d: '08-24 08-26', t: ['코로나19 공동체 회복 교육 지도서', 'Teacher’s guide on community recovery after COVID-19'], p: ['인용 표기, 저작권, 어법', 'Citations, copyright and language'], r: review },
   { y: 2022, d: '05-23 08-10', t: ['월드프렌즈 ICT봉사단 AI 교육 콘텐츠', 'AI learning content for the World Friends ICT volunteers'], p: ['한국지능정보사회진흥원', 'National Information Society Agency'], r: ['자문위원', 'Adviser'] },
   { y: 2022, d: '05-16 06-15', t: ['학교 맞춤형 디지털문해력 교육 컨설팅', 'Consultancy on digital literacy'], p: ['인천은봉초, 경인교대부설초', 'Incheon Eunbong Elementary School, GINUE Elementary School'], r: consult },
   { y: 2022, d: '05-16 05-20', t: ['정보교사 멘토링', 'Mentoring for informatics teachers'], r: mentor },
@@ -103,6 +107,7 @@ export const services = [
   { y: 2021, d: '09-12', t: ['AI교육 콘텐츠 커리큘럼', 'Curriculum for AI education content'], p: ['한국과학창의재단, 알고리마', 'KOFAC, Algorima'], r: review },
   { y: 2021, d: '08-06 08-07', t: ['비버챌린지 선도교원 연수 문항', 'Tasks for the Bebras lead teacher course'], p: ['한국비버챌린지', 'Bebras Korea'], r: advise },
   { y: 2021, d: '06-10', t: ['영재교육 컨설팅', 'Consultancy on gifted education'], p: ['인천광역시동부교육지원청', 'Incheon Dongbu District Office of Education'], r: consult },
+  { y: 2021, d: '06', t: ['『이제 시작이야! 컴퓨팅 사고력으로 인공지능까지 파이썬』', 'A Python course book on computational thinking and AI'], p: ['연두에디션', 'Yeondoo Edition'], r: ['원고 검수', 'Manuscript reviewer'] },
   { y: 2021, d: '06-01 07-26', t: ['경기도 디지털 역량강화 교육 사업', 'Gyeonggi digital skills programme'], p: ['컴퓨팅 사고력 기초 10차시와 교재', 'Ten sessions on computational thinking'], r: advise },
 
   // ───────── 2020
@@ -120,6 +125,7 @@ export const services = [
   { y: 2019, d: '10-29 12-27', t: ['청소년 해커톤 대회', 'Youth hackathon'], r: mentor },
   { y: 2019, d: '08-21', t: ['학교 컨설팅', 'School consultancy'], p: ['신월초등학교', 'Sinwol Elementary School'], r: consult },
   { y: 2019, d: '07-31 08-04', t: ['『코딩·메이커』 교과서(인정도서)', '“Coding and Making”, an approved textbook'], p: ['금성출판사', 'Kumsung Publishing'], r: advise },
+  { y: 2019, d: '07-24 12-19', t: ['EBS2 「무한상상! 생활 속 소프트웨어」 방송 5회', 'EBS2 television series on everyday software, five episodes'], p: ['EBS, 뉴데이픽처스', 'EBS, New Day Pictures'], r: advise },
   { y: 2019, d: '07-11', t: ['교원 연수 심사', 'Assessment of teacher courses'], p: kofac, r: judge },
   { y: 2019, d: '06-05', t: ['SW 심사위원회', 'Software education judging committee'], p: ['교육부, 한국에듀테크산업협회', 'Ministry of Education, Korea EdTech Industry Association'], r: judge },
 
