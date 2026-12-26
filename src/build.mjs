@@ -28,6 +28,7 @@ const ui = {
   copy: ['복사', 'Copy'],
   done: ['복사했습니다', 'Copied'],
   now: ['현재', 'present'],
+  wip: ['집필 중', 'In preparation'],
   more: [n => ` 외 ${n}건`, n => ` and ${n} more`],
   cell: [(t, y, n) => `${t} ${y}년${n ? ` ${n}건` : ''}`, (t, y, n) => `${t} ${y}${n ? `, ${n}` : ''}`],
   upd: [d => `${d} 고침`, d => `Updated ${d}`],
@@ -78,8 +79,9 @@ function page(L) {
       const act = mine.filter(i => from(i.y) <= y && y <= to(i.y));
       if (!act.length) return '<td role="cell"></td>';
       const n = act.reduce((a, i) => a + count(i, y), 0);
-      const list = [...act].sort((a, b) => (count(b, y) ? 1 : 0) - (count(a, y) ? 1 : 0)).map(i => T(i.t));
-      const say = list.slice(0, 2).join(', ') + (list.length > 2 ? T(ui.more)(list.length - 2) : '');
+      const wip = act.every(i => i.wip); // 모두 집필 중인 책이면 앞에 한 번만 적는다
+      const list = [...act].sort((a, b) => (count(b, y) ? 1 : 0) - (count(a, y) ? 1 : 0)).map(i => T(i.t) + (i.wip && !wip ? `${L ? ' ' : ''}(${T(ui.wip).toLowerCase()})` : ''));
+      const say = (wip ? T(ui.wip) + ': ' : '') + list.slice(0, 2).join(', ') + (list.length > 2 ? T(ui.more)(list.length - 2) : '');
       return `<td role="cell" class="on" style="--c:${c}"><a href="#${r.to}" data-row="${r.id}" data-year="${y}" data-say="${esc(say)}" aria-label="${esc(T(ui.cell)(T(r.t), y, n))}">${n || ''}</a></td>`;
     }).join('');
     return `<tr role="row"><th role="rowheader" scope="row"><a href="#${r.to}">${esc(T(r.t))}</a></th>${tds}<td role="cell" class="say"><span>${nat(esc(T(r.say)))}</span></td></tr>`;

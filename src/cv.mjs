@@ -7,6 +7,7 @@
 //        0 은 아래쪽 기록에 이미 들어 있어 세지 않는다는 뜻, { 2019: 2, 2020: 1 } 은 해마다 다른 개수
 //   key  대표 실적이면 true (검은 네모가 붙고 '대표 실적' 보기에 나온다)
 //   core 네모 없이 '대표 실적' 보기에만 함께 나오는 항목
+//   wip  집필 중인 책이면 true (맨 위 연도표 설명에 '집필 중'이 붙는다). 책이 나오면 wip 을 지우고 y 를 나온 해로 바꾼다
 //   t 제목 / d 기관·저자·설명 / r 오른쪽 칸(역할·구분) : [한국어, 영어], 두 언어가 같으면 글자 하나만
 //   url 제목에 거는 주소, doi 논문 DOI, cite 인용 복사에 쓸 문장 [한국어, 영어]
 //
@@ -195,6 +196,15 @@ export const sections = [
         ],
       },
       {
+        t: ['집필 중', 'In preparation'],
+        items: [
+          { y: [2026, null], row: 'books', wip: true, t: ['컴퓨터를 만든 물음들', 'The Questions That Made the Computer'], d: ['『데이터로 학습한다는 착각』 1권', '*The Illusion of Learning from Data*, volume 1'], r: ['4인 공저, 제1저자', 'First of four authors'] },
+          { y: [2026, null], row: 'books', wip: true, t: ['거대한 튜링 테스트', 'The Giant Turing Test'], d: ['『데이터로 학습한다는 착각』 2권', '*The Illusion of Learning from Data*, volume 2'], r: ['4인 공저, 제1저자', 'First of four authors'] },
+          { y: [2026, null], row: 'books', wip: true, t: ['미트 프록시', 'Meat Proxy'], d: ['『데이터로 학습한다는 착각』 3권', '*The Illusion of Learning from Data*, volume 3'], r: ['4인 공저, 제1저자', 'First of four authors'] },
+          { y: [2026, null], row: 'books', wip: true, t: ['제로샷에서 시작한 인류문명', 'Human Civilisation Began with Zero-Shot'], d: ['『데이터로 학습한다는 착각』 4권', '*The Illusion of Learning from Data*, volume 4'], r: ['4인 공저, 제1저자', 'First of four authors'] },
+        ],
+      },
+      {
         t: ['비버챌린지', 'Bebras Challenge series'],
         items: [
           { y: [2018, 2025], row: 'books', n: { 2018: 1, 2019: 2, 2020: 1, 2021: 1, 2022: 1, 2024: 1, 2025: 2 }, t: ['비버챌린지 기출문제집', 'Bebras Challenge Past Papers'], d: ['2017년도판부터 2025년도판까지 해마다 발간. 한국비버챌린지 지음, 생능출판사', 'Yearly editions from 2017 to 2025. By Bebras Korea, Saengneung Publishing'], r: ['출제, 집필', 'Task writer, author'] },
@@ -219,6 +229,7 @@ export const sections = [
       {
         t: ['교과서·교재', 'Textbooks and course books'],
         items: [
+          { y: [2026, null], row: 'materials', wip: true, t: ['초·중·고 인공지능 교재', 'Course books on artificial intelligence, primary to high school'], d: ['인공지능교육연구소', 'AI Education Research Institute'], r: ['공동 집필 중', 'Co-author, in preparation'] },
           { y: 2026, row: 'materials', t: ['AI 직무역량', 'AI Skills for Work'], d: ['늘봄·방과후 강사 연수 교재, 호서대학교 앵커늘봄총괄센터', 'Course book for after-school instructors, Hoseo University'], r: ['집필', 'Author'] },
           { y: 2026, row: 'materials', t: ['영재교육 담당교원 심화연수 교재', 'Course book for advanced training in gifted education'], d: ['한국교육개발원', 'Korean Educational Development Institute (KEDI)'], r: ['집필', 'Author'] },
           { y: 2025, row: 'materials', url: 'http://www.aied.or.kr/sub_board/view.php?board_name=board01&idx=1487', t: ['AI 교육 2.0 모형 구현: 미래 사회를 향한 새로운 교육 패러다임', 'Implementing the AI Education 2.0 Model: A New Educational Paradigm for the Future'], d: ['한국인공지능교육학회', 'Korean Association of Artificial Intelligence Education'], r: ['집필', 'Author'] },

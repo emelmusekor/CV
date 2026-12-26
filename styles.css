@@ -235,14 +235,14 @@ cite{font-style:normal}
  .y.same{opacity:1}
  .r{padding-left:calc(var(--u)*.3)}
  .pick .screens,.pick footer{display:none}
- .it{grid-template-columns:calc(var(--u)*3) minmax(0,1fr) calc(var(--u)*4);padding:.8mm 0;break-inside:avoid}
+ .it{grid-template-columns:calc(var(--u)*3) minmax(0,1fr) calc(var(--u)*4);padding:.72mm 0;break-inside:avoid}
  .t{font-size:9pt;line-height:1.45}.d,.r,.y{font-size:8.2pt;line-height:1.5}
  .key::before{width:1.9mm;height:1.9mm;left:calc(var(--u)*3 - 2.9mm);top:1.9mm}
  .mos .act,.yr .u{visibility:hidden}.log .hint{font-size:7pt}.mos .mo{font-size:7pt}
  .yr summary{break-inside:avoid;break-after:avoid}.yr summary .y,.rec .t{font-size:9pt}.yr summary .mo{font-size:8.6pt}.rec .d{font-size:8.2pt}
  .yr .list{padding:1.6mm 0 3.4mm}
  .pick .log{break-inside:avoid}.log{margin-bottom:0}
- .pick:lang(en) .it{padding:.5mm 0}.pick:lang(en) .sec{padding-top:4.2mm}.pick:lang(en) .g+.g{margin-top:2.6mm}
+ .pick .it{padding:.8mm 0}.pick:lang(en) .it{padding:.5mm 0}.pick:lang(en) .sec{padding-top:4.2mm}.pick:lang(en) .g+.g{margin-top:2.6mm}
  .shelf{margin-bottom:3mm;break-inside:avoid}
  .m,.t a{text-decoration-thickness:.6pt}
  blockquote{padding-left:calc(var(--u)*3)}
