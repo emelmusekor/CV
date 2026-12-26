@@ -1,0 +1,435 @@
+// 이력서 내용. 이 파일을 고치고 `node src/build.mjs` 를 돌리면 index.html(한국어)과 en.html(영어), PDF 네 개가 함께 바뀐다.
+//
+// 항목 쓰는 법
+//   y    연도. 2026 = 그해 실적, [2024, 2025] = 기간, [2024, null] = 지금도 하는 일
+//   row  맨 위 연도표에서 칠할 줄 (rows 의 id)
+//   n    그해 실적 수로 셀 개수. 안 쓰면 한 해짜리는 1, 기간은 0
+//   key  대표 실적이면 true (검은 네모가 붙고 '대표 실적' 보기에 나온다)
+//   core 네모 없이 '대표 실적' 보기에만 함께 나오는 항목
+//   t 제목 / d 기관·저자·설명 / r 오른쪽 칸(역할·구분) : [한국어, 영어], 두 언어가 같으면 글자 하나만
+//   url 제목에 거는 주소, doi 논문 DOI, cite 인용 복사에 쓸 문장 [한국어, 영어]
+
+export const years = { from: 2015, to: 2026 };
+export const updated = ['2026년 12월 26일', '26 December 2026'];
+
+export const person = {
+  name: ['김도용', 'Doyong Kim'],
+  other: ['Doyong Kim', '김도용'],
+  posts: [
+    ['인천석정초등학교 교사', 'Teacher, Incheon Seokjeong Elementary School'],
+    ['가천대학교 교육대학원 AI융합전공 겸임교수', 'Adjunct Professor of AI Convergence Education, Gachon University'],
+  ],
+  field: [
+    '초등 정보·AI 교육, 컴퓨팅 사고력, 정보영재교육, 교원 연수, 교육정책',
+    'Computing and AI education in primary schools, computational thinking, gifted education in informatics, teacher development, education policy',
+  ],
+  links: [
+    { t: 'emelmuse@gmail.com', url: 'mailto:emelmuse@gmail.com' },
+    { t: 'ORCID', url: 'https://orcid.org/0009-0001-9832-1771' },
+    { t: 'Instagram', url: 'https://www.instagram.com/turingisback/' },
+  ],
+};
+
+export const rows = [
+  { id: 'school', to: 'career', t: ['초등학교', 'School teaching'], say: ['2015년부터 교사, 현재 인천석정초등학교', 'Teacher since 2015, now at Incheon Seokjeong Elementary School'] },
+  { id: 'univ', to: 'career', t: ['대학 강의', 'University teaching'], say: ['가천대학교 교육대학원 겸임교수, 경인교육대학교 강사', 'Gachon University, Gyeongin National University of Education'] },
+  { id: 'papers', to: 'papers', t: ['논문', 'Papers'], say: ['국제학술지 1편, 국내 학술지 6편, 석사학위논문', 'One international and six Korean journal articles, master’s thesis'] },
+  { id: 'talks', to: 'talks', t: ['학술대회 발표', 'Conference papers'], say: ['한국인공지능교육학회, 한국컴퓨터교육학회, KCC', 'Korean associations of AI education and computer education, KCC'] },
+  { id: 'books', to: 'books', t: ['저서·번역서', 'Books'], say: ['『챗GPT와 썸타기』 2023 세종도서 학술부문 선정', 'Seven books, two translations, a 2023 Sejong Book selection'] },
+  { id: 'materials', to: 'materials', t: ['교재·자료', 'Teaching materials'], say: ['초등 인공지능 교과서, 교육청 교수학습 자료', 'Primary AI textbook, guides for offices of education'] },
+  { id: 'bebras', to: 'bebras', t: ['비버챌린지', 'Bebras Challenge'], say: ['국제 문항 워크숍 채택 문항 10개, 운영위원', 'Ten tasks accepted at the international workshops'] },
+  { id: 'gifted', to: 'gifted', t: ['영재교육', 'Gifted education'], say: ['한국교육개발원 영재성 검사 개발, SW영재학급 운영', 'KEDI assessment development, software classes for gifted pupils'] },
+  { id: 'training', to: 'training', t: ['연수·강연', 'Training and talks'], say: ['교원·강사 연수, 초청 강연, 콜롬비아·스리랑카 교원 연수', 'Teacher training, invited talks, work with teachers from Colombia and Sri Lanka'] },
+  { id: 'projects', to: 'projects', t: ['연구·개발', 'Projects'], say: ['연구 과제, 원격연수, 디지털새싹, 수업용 웹 프로그램', 'Research projects, online courses, classroom software'] },
+  { id: 'service', to: 'service', t: ['위원·자문', 'Service'], say: ['국가교육위원회 특별위원회, AI디지털교과서 심의', 'National Education Commission, review of AI digital textbooks'] },
+  { id: 'awards', to: 'awards', t: ['수상', 'Awards'], say: ['교육부장관 표창, SW교육 우수사례 공모전 최우수', 'Minister of Education commendation, best-practice grand prize'] },
+];
+
+export const sections = [
+  // ───────────────────────── 경력·학력
+  {
+    id: 'career', t: ['경력·학력', 'Posts and education'],
+    groups: [
+      {
+        t: ['재직', 'Posts'],
+        items: [
+          { y: [2026, null], core: true, row: 'univ', t: ['가천대학교 교육대학원 AI융합전공', 'AI Convergence Education, Graduate School of Education, Gachon University'], r: ['겸임교수', 'Adjunct professor'] },
+          { y: [2024, null], core: true, row: 'univ', t: ['경인교육대학교 컴퓨터교육과', 'Department of Computer Education, Gyeongin National University of Education'], d: ['AI창의컴퓨팅(2024~2026학년도 1·2학기), 생활과학교육실습(2024학년도 1학기)', 'AI Creative Computing (both semesters, 2024–2026), Practical Life Science Education (first semester, 2024)'], r: ['강사', 'Lecturer'] },
+          { y: [2023, null], core: true, t: ['인공지능교육연구소', 'AI Education Research Institute'], d: ['AI·컴퓨팅 교육 연구, 교육 콘텐츠 개발', 'Research on AI and computing education, educational content'], r: ['연구원', 'Researcher'] },
+          { y: [2019, null], core: true, row: 'school', t: ['인천석정초등학교', 'Incheon Seokjeong Elementary School'], r: ['교사', 'Teacher'] },
+          { y: [2015, 2019], core: true, row: 'school', t: ['인천먼우금초등학교', 'Incheon Meonugeum Elementary School'], r: ['교사', 'Teacher'] },
+        ],
+      },
+      {
+        t: ['학력과 자격', 'Education'],
+        items: [
+          { y: 2026, core: true, t: ['경인교육대학교 교육전문대학원 컴퓨터교육', 'Computer Education, Gyeongin National University of Education'], r: ['박사 수료', 'Doctoral coursework completed'] },
+          { y: 2019, core: true, t: ['경인교육대학교 교육전문대학원 융합교육', 'Convergence Education, Gyeongin National University of Education'], r: ['융합교육학 석사', 'Master’s degree'] },
+          { y: 2018, core: true, t: ['초등학교 정교사(1급)', 'Grade 1 Primary School Teacher Certificate'], r: ['교원 자격', 'Teaching licence'] },
+          { y: 2015, core: true, t: ['경인교육대학교 초등교육(과학)', 'Primary Education (Science), Gyeongin National University of Education'], r: ['초등교육학 학사', 'Bachelor’s degree'] },
+        ],
+      },
+    ],
+  },
+
+  // ───────────────────────── 논문
+  {
+    id: 'papers', t: ['논문', 'Papers'],
+    groups: [
+      {
+        t: ['학술지', 'Journal articles'],
+        items: [
+          {
+            y: 2026, row: 'papers', key: true, doi: '10.1080/10494820.2026.2701430',
+            t: 'Exploring the role of automated feedback in programming education: a systematic literature review', tl: 'en',
+            d: 'Jung, Y., Lee, Y., Bae, J., **Kim, D.**, Choi, H., Kang, M., & Lee, U. *Interactive Learning Environments, 34*(10), 7989–8015.', dl: 'en',
+            r: ['국제학술지', 'International'],
+            cite: 'Jung, Y., Lee, Y., Bae, J., Kim, D., Choi, H., Kang, M., & Lee, U. (2026). Exploring the role of automated feedback in programming education: a systematic literature review. Interactive Learning Environments, 34(10), 7989–8015. https://doi.org/10.1080/10494820.2026.2701430',
+          },
+          {
+            y: 2026, row: 'papers', key: true, doi: '10.32431/kace.2026.29.10.007',
+            t: ['생성형 AI 활용 교양 컴퓨팅 수업에서 예비 초등교사의 서술형 답안과 수업 활동 기록 간 불일치의 방향 분석', 'An analysis of the direction of discrepancies between pre-service elementary teachers’ written responses and class activity records in a generative AI-integrated liberal arts computing course'],
+            d: ['**김도용**, 한선관. 컴퓨터교육학회 논문지, 29(10), 79–88.', '**Kim, D.**, & Han, S. *The Journal of Korean Association of Computer Education, 29*(10), 79–88.'],
+            r: ['KCI 등재', 'KCI indexed'],
+            cite: ['김도용, 한선관. (2026). 생성형 AI 활용 교양 컴퓨팅 수업에서 예비 초등교사의 서술형 답안과 수업 활동 기록 간 불일치의 방향 분석. 컴퓨터교육학회 논문지, 29(10), 79–88. https://doi.org/10.32431/kace.2026.29.10.007', 'Kim, D., & Han, S. (2026). An analysis of the direction of discrepancies between pre-service elementary teachers’ written responses and class activity records in a generative AI-integrated liberal arts computing course. The Journal of Korean Association of Computer Education, 29(10), 79–88. https://doi.org/10.32431/kace.2026.29.10.007'],
+          },
+          {
+            y: 2026, row: 'papers', key: true, doi: '10.32431/kace.2026.29.10.002',
+            t: ['AI 챗봇과 온라인 저지를 활용한 초등 SW영재의 알고리즘 오류 인식: 학습 성찰 기록 분석', 'Error awareness in algorithm learning with AI chatbots and online judges among elementary software-gifted students: an analysis of reflective learning records'],
+            d: ['**김도용**, 한선관. 컴퓨터교육학회 논문지, 29(10), 17–27.', '**Kim, D.**, & Han, S. *The Journal of Korean Association of Computer Education, 29*(10), 17–27.'],
+            r: ['KCI 등재', 'KCI indexed'],
+            cite: ['김도용, 한선관. (2026). AI 챗봇과 온라인 저지를 활용한 초등 SW영재의 알고리즘 오류 인식: 학습 성찰 기록 분석. 컴퓨터교육학회 논문지, 29(10), 17–27. https://doi.org/10.32431/kace.2026.29.10.002', 'Kim, D., & Han, S. (2026). Error awareness in algorithm learning with AI chatbots and online judges among elementary software-gifted students: an analysis of reflective learning records. The Journal of Korean Association of Computer Education, 29(10), 17–27. https://doi.org/10.32431/kace.2026.29.10.002'],
+          },
+          {
+            y: 2026, row: 'papers', doi: '10.52618/aied.2026.7.2.3',
+            t: ['인간-AI 협력 연구의 시기별 전환과 함의: 생성형 인공지능 전후 협력 담론의 재구성과 교육적 시사점', 'Timed transition and implications of human-AI collaborative research: reconstructing and educational implications of generative artificial intelligence before and after cooperation discussion'],
+            d: ['**김도용**, 한선관. 인공지능연구 논문지, 7(2), 23–32.', '**Kim, D.**, & Han, S. *Journal of the Korean Association of Artificial Intelligence Education, 7*(2), 23–32.'],
+            r: ['KCI 등재후보', 'KCI candidate'],
+            cite: ['김도용, 한선관. (2026). 인간-AI 협력 연구의 시기별 전환과 함의: 생성형 인공지능 전후 협력 담론의 재구성과 교육적 시사점. 인공지능연구 논문지, 7(2), 23–32. https://doi.org/10.52618/aied.2026.7.2.3', 'Kim, D., & Han, S. (2026). Timed transition and implications of human-AI collaborative research: reconstructing and educational implications of generative artificial intelligence before and after cooperation discussion. Journal of the Korean Association of Artificial Intelligence Education, 7(2), 23–32. https://doi.org/10.52618/aied.2026.7.2.3'],
+          },
+          {
+            y: 2026, row: 'papers', doi: '10.25020/je.2026.46.2.101',
+            t: ['학교 단위 디지털 기반 교육활동 전후 초등학생의 디지털 역량 및 디지털 시민성 관련 자기보고 지표 변화', 'Changes in elementary students’ self-reported indicators of digital competence and digital citizenship before and after school-level digital education activities'],
+            d: ['**김도용**, 한선관. 교육논총, 46(2), 101–113.', '**Kim, D.**, & Han, S. *Journal of Education, 46*(2), 101–113.'],
+            r: ['KCI 등재', 'KCI indexed'],
+            cite: ['김도용, 한선관. (2026). 학교 단위 디지털 기반 교육활동 전후 초등학생의 디지털 역량 및 디지털 시민성 관련 자기보고 지표 변화. 교육논총, 46(2), 101–113. https://doi.org/10.25020/je.2026.46.2.101', 'Kim, D., & Han, S. (2026). Changes in elementary students’ self-reported indicators of digital competence and digital citizenship before and after school-level digital education activities. Journal of Education, 46(2), 101–113. https://doi.org/10.25020/je.2026.46.2.101'],
+          },
+          {
+            y: 2026, row: 'papers', doi: '10.52618/aied.2026.7.1.6',
+            t: ['초등 정보교육에서 디자인 저널을 활용한 반성적 기록 활동과 컴퓨팅 사고력 변화', 'Reflective recording activities and computing thinking changes using design journal in elementary information education'],
+            d: ['**김도용**, 한선관. 인공지능연구 논문지, 7(1), 62–71.', '**Kim, D.**, & Han, S. *Journal of the Korean Association of Artificial Intelligence Education, 7*(1), 62–71.'],
+            r: ['KCI 등재후보', 'KCI candidate'],
+            cite: ['김도용, 한선관. (2026). 초등 정보교육에서 디자인 저널을 활용한 반성적 기록 활동과 컴퓨팅 사고력 변화. 인공지능연구 논문지, 7(1), 62–71. https://doi.org/10.52618/aied.2026.7.1.6', 'Kim, D., & Han, S. (2026). Reflective recording activities and computing thinking changes using design journal in elementary information education. Journal of the Korean Association of Artificial Intelligence Education, 7(1), 62–71. https://doi.org/10.52618/aied.2026.7.1.6'],
+          },
+          {
+            y: 2018, row: 'papers', doi: '10.14352/jkaie.2018.22.3.345',
+            t: ['비버 챌린지 2017을 통한 초등학생들의 컴퓨팅 사고 수준 분석', 'Elementary school students’ level of computational thinking through Bebras Challenge 2017'],
+            d: ['전수진, 전용주, 김슬기, **김도용**, 정인기. 정보교육학회논문지, 22(3), 345–356.', 'Jun, S., Jeon, Y., Kim, S., **Kim, D.**, & Jeong, I. *Journal of the Korean Association of Information Education, 22*(3), 345–356.'],
+            r: ['KCI 등재', 'KCI indexed'],
+            cite: ['전수진, 전용주, 김슬기, 김도용, 정인기. (2018). 비버 챌린지 2017을 통한 초등학생들의 컴퓨팅 사고 수준 분석. 정보교육학회논문지, 22(3), 345–356. https://doi.org/10.14352/jkaie.2018.22.3.345', 'Jun, S., Jeon, Y., Kim, S., Kim, D., & Jeong, I. (2018). Elementary school students’ level of computational thinking through Bebras Challenge 2017. Journal of the Korean Association of Information Education, 22(3), 345–356. https://doi.org/10.14352/jkaie.2018.22.3.345'],
+          },
+        ],
+      },
+      {
+        t: ['학위논문', 'Thesis'],
+        items: [
+          { y: 2019, row: 'papers', t: ['디자인 저널을 활용한 소프트웨어 교육이 컴퓨팅 사고력에 미치는 영향', 'The effect of software education using design journals on computational thinking'], d: ['경인교육대학교 교육전문대학원, 지도교수 한선관', 'Gyeongin National University of Education, supervised by Sungwan Han'], r: ['석사학위논문', 'Master’s thesis'] },
+        ],
+      },
+    ],
+  },
+
+  // ───────────────────────── 학술대회 발표
+  {
+    id: 'talks', t: ['학술대회 발표', 'Conference papers'],
+    groups: [
+      {
+        items: [
+          { y: 2026, row: 'talks', key: true, t: ['생성형 AI 활용 프로그래밍 교육에서의 인지부채 발생과 상환에 관한 탐색적 연구', 'An exploratory study of the accumulation and repayment of cognitive debt in generative AI-assisted programming education'], d: ['**김도용**, 한선관. 한국인공지능교육학회 추계학술대회 논문집, 39–47.', '**Kim, D.**, & Han, S. *Proceedings of the 2026 Autumn Conference of the Korean Association of Artificial Intelligence Education*, 39–47.'], r: ['2026.11.27', '27 November 2026'] },
+          { y: 2026, row: 'talks', t: ['KBO 선수 기록을 활용한 초등 SW 영재 데이터 분석 수업 설계: 가상 트레이드 활동을 중심으로', 'Designing data analysis lessons for gifted primary software students using KBO player statistics: a simulated trading activity'], d: ['임서진, **김도용**. 한국인공지능교육학회 추계학술대회 논문집, 31–38.', 'Lim, S., & **Kim, D.** *Proceedings of the 2026 Autumn Conference of the Korean Association of Artificial Intelligence Education*, 31–38.'], r: ['2026.11.27', '27 November 2026'] },
+          { y: 2026, row: 'talks', key: true, t: ['AI교육 2.0 기반 초등 AI사고력 형성을 위한 블록코딩 AI 이해교육 설계', 'Designing AI literacy education through block-based coding to develop AI thinking in primary education based on AI Education 2.0'], d: ['**김도용**, 한선관. 한국컴퓨터종합학술대회(KCC 2026) 교육위원회 공동세션, 제주.', '**Kim, D.**, & Han, S. *Korea Computer Congress (KCC 2026)*, Joint Session of the Education Committee, Jeju.'], r: ['2026.06.24~26', '24–26 June 2026'] },
+          { y: 2025, row: 'talks', t: ['알고리즘 학습 저널 분석을 통한 초등 영재 학생의 컴퓨팅 사고력 발달 과정 및 학습 몰입 요인 탐색', 'Exploring the development of computational thinking and learning engagement in gifted primary pupils through algorithm learning journals'], d: ['**김도용**. 한국인공지능교육학회 동계학술대회.', '**Kim, D.** *Winter Conference of the Korean Association of Artificial Intelligence Education*.'] },
+          { y: 2024, row: 'talks', t: ['SW영재의 프로그래밍 대회 참여 과정의 알고리즘 설계와 문제 해결 능력 분석', 'Algorithm design and problem-solving skills of software-gifted students participating in programming competitions'], d: ['**김도용**. 한국인공지능교육학회 춘계학술대회.', '**Kim, D.** *Spring Conference of the Korean Association of Artificial Intelligence Education*.'] },
+          { y: 2023, row: 'talks', t: ['블록코딩(Entry) 이미지 인식기능을 이용한 제스처 기반 HCI 체험 수업 설계', 'Designing gesture-based human–computer interaction lessons using image recognition in Entry block coding'], d: ['**김도용**. 한국인공지능교육학회 동계학술대회.', '**Kim, D.** *Winter Conference of the Korean Association of Artificial Intelligence Education*.'], r: ['포스터, 2023.12.09', 'Poster, 9 December 2023'] },
+          { y: 2023, row: 'talks', t: ['컴퓨터과학에서의 복잡도 개념을 위한 액션 컴퓨팅 교육 전략 제안', 'An action computing strategy for teaching the concept of complexity in computer science'], d: ['**김도용**. 한국인공지능교육학회 하계학술대회.', '**Kim, D.** *Summer Conference of the Korean Association of Artificial Intelligence Education*.'], r: ['포스터, 2023.08.04', 'Poster, 4 August 2023'] },
+          { y: 2023, row: 'talks', t: ['2022 비버챌린지 결과를 중심으로 한 참여 현황 및 문항별 정답률 분석', 'Analysis of participation and item-level accuracy in the 2022 Bebras Challenge'], d: ['김슬기, **김도용**, 전용주, 정상수, 김동윤. 한국컴퓨터교육학회 학술발표논문집, 27(1).', 'Second of five authors. *Conference Proceedings of the Korean Association of Computer Education, 27*(1).'], r: ['2023.01.26~27', '26–27 January 2023'] },
+          { y: 2023, row: 'talks', t: ['비버챌린지 2022 도전하기 문항과 2015 개정 및 2022 개정 정보과 교육과정의 연계성 분석', 'Analysis of the alignment between the Bebras Challenge 2022 tasks and the 2015 and 2022 revised informatics curricula'], d: ['전용주, 김슬기, 정상수, **김도용**, 김동윤. 한국컴퓨터교육학회 학술발표논문집, 27(1).', 'Fourth of five authors. *Conference Proceedings of the Korean Association of Computer Education, 27*(1).'], r: ['2023.01.26~27', '26–27 January 2023'] },
+          { y: 2021, row: 'talks', t: ['언제나 몇 번이라도 소프트웨어 교육!', 'Software education, again and again!'], d: ['**김도용**. 한국컴퓨터교육학회 학술발표대회논문집.', '**Kim, D.** *Conference Proceedings of the Korean Association of Computer Education*.'] },
+          { y: 2021, row: 'talks', t: ['비버챌린지를 활용한 SW교사 연수', 'Software teacher professional development using the Bebras Challenge'], d: ['2인 공동, 교신저자. 한국컴퓨터교육학회 학술발표대회논문집.', 'Two authors, corresponding author. *Conference Proceedings of the Korean Association of Computer Education*.'] },
+        ],
+      },
+    ],
+  },
+
+  // ───────────────────────── 저서·번역서
+  {
+    id: 'books', t: ['저서·번역서', 'Books'],
+    shelf: {
+      kind: 'covers',
+      list: [
+        { img: 'book-chatgpt.jpg', alt: ['챗GPT와 썸타기', 'Getting to Know ChatGPT'], url: 'https://www.yes24.com/Product/Goods/119123772' },
+        { img: 'book-gather.jpg', alt: ['초보쌤의 게더타운 입문수기', 'A Beginner Teacher’s Adventures in Gather Town'], url: 'https://www.yes24.com/Product/Goods/110039198' },
+        { img: 'book-mom.jpg', alt: ['엄마, 학교 다녀오겠습니다', 'Mum, I’m Off to School'], url: 'https://www.yes24.com/Product/Goods/97411587' },
+        { img: 'book-coding.jpg', alt: ['코딩 대탐험 1', 'Coding Adventure 1'], url: 'https://www.yes24.com/Product/Goods/60539961' },
+        { img: 'book-bebras.jpg', alt: ['비버챌린지 Ⅰ', 'Bebras Challenge I'], url: 'https://www.yes24.com/Product/Goods/63345386' },
+      ],
+    },
+    groups: [
+      {
+        items: [
+          { y: 2023, row: 'books', key: true, url: 'https://www.yes24.com/Product/Goods/119123772', t: ['챗GPT와 썸타기', 'Getting to Know ChatGPT'], d: ['성안당. 2023 세종도서 학술부문 선정, 2024년 개정증보판', 'BM Seongandang. Selected as a 2023 Sejong Book (academic category), revised edition 2024'], r: ['6인 공저', 'Six authors'] },
+          { y: 2023, row: 'books', url: 'https://www.yes24.com/Product/Goods/124042999', t: ['틴커리어 내 진로를 찾아줘', 'Teen Career: Find My Future Career'], d: ['연두에디션', 'Yeondoo Edition'], r: ['3인 공저', 'Three authors'] },
+          { y: 2022, row: 'books', url: 'https://www.yes24.com/Product/Goods/110039198', t: ['초보쌤의 게더타운 입문수기', 'A Beginner Teacher’s Adventures in Gather Town'], d: ['소프트웨어놀이연구소', 'Software Play Research Institute'], r: ['5인 공저', 'Five authors'] },
+          { y: 2021, row: 'books', key: true, url: 'https://www.yes24.com/Product/Goods/97411587', t: ['엄마, 학교 다녀오겠습니다', 'Mum, I’m Off to School'], d: ['생능출판사. 초등학교 1학년 교실 이야기', 'Saengneung Publishing. Essays from a Grade 1 classroom'], r: ['단독', 'Sole author'] },
+          { y: 2021, row: 'books', key: true, url: 'https://doi.org/10.979.11974583/16', t: ['인공지능은 처음이라', 'New to Artificial Intelligence'], d: ['알고리마', 'Algorima'], r: ['4인 공저, 제1저자', 'First of four authors'] },
+          { y: 2019, row: 'books', url: 'http://computing.or.kr/wp-content/uploads/2019/08/00-%EC%84%9C%EC%96%B8-%EC%A0%80%EC%9E%90%EC%9D%98%EA%B8%80-1.pdf', t: ['Mindstorms', 'Mindstorms (Korean translation)'], d: ['Seymour Papert 지음, 미래인재연구소', 'By Seymour Papert, Future Talent Research Institute'], r: ['공역', 'Co-translator'] },
+          { y: 2018, row: 'books', url: 'https://www.yes24.com/Product/Goods/63345386', t: ['비버챌린지 Ⅰ: 컴퓨팅 사고로 즐기는 정보과학!', 'Bebras Challenge I: Enjoying Informatics Through Computational Thinking'], d: ['생능출판사', 'Saengneung Publishing'], r: ['공동 집필', 'Co-author'] },
+          { y: 2018, row: 'books', key: true, url: 'https://www.yes24.com/Product/Goods/60539961', t: ['코딩 대탐험 1', 'Coding Adventure 1'], d: ['생능출판사. 2018 우수과학도서 선정', 'Saengneung Publishing. Named a 2018 Outstanding Science Book by KOFAC'], r: ['2인 공저, 글', 'Text, two authors'] },
+          { y: 2018, row: 'books', url: 'https://inventtolearn.com/paperts-8-big-ideas-korean-translation/', t: ['Papert’s 8 Big Ideas', 'Papert’s 8 Big Ideas (Korean translation)'], d: ['Gary Stager 지음, Invent to Learn', 'By Gary Stager, Invent to Learn'], r: ['공역', 'Co-translator'] },
+        ],
+      },
+    ],
+  },
+
+  // ───────────────────────── 교재·자료
+  {
+    id: 'materials', t: ['교재·자료', 'Teaching materials'],
+    groups: [
+      {
+        items: [
+          { y: 2026, row: 'materials', t: ['AI 직무역량', 'AI Skills for Work'], d: ['늘봄·방과후 강사 연수 교재, 호서대학교 앵커늘봄총괄센터', 'Course book for after-school instructors, Hoseo University'], r: ['집필', 'Author'] },
+          { y: 2025, row: 'materials', url: 'http://www.aied.or.kr/sub_board/view.php?board_name=board01&idx=1487', t: ['AI 교육 2.0 모형 구현: 미래 사회를 향한 새로운 교육 패러다임', 'Implementing the AI Education 2.0 Model: A New Educational Paradigm for the Future'], d: ['한국인공지능교육학회', 'Korean Association of Artificial Intelligence Education'], r: ['집필', 'Author'] },
+          { y: 2025, row: 'materials', t: ['신나는 정보 여행', 'An Exciting Journey into Informatics'], d: ['학교 정보교육 교수학습 자료, 충청북도교육청', 'Informatics teaching resources, Chungcheongbuk-do Office of Education'], r: ['12인 공동 집필', 'Twelve authors'] },
+          { y: 2024, row: 'materials', url: 'https://www.ice.go.kr/ice/na/ntt/selectNttInfo.do?mi=11633&nttSn=3271424&bbsId=1630', t: ['생각이 깊어지는 글쓰기', 'Writing That Deepens Thinking'], d: ['초등 글쓰기 프로그램 지원 자료, 인천광역시교육청', 'Primary writing programme, Incheon Metropolitan City Office of Education'], r: ['집필', 'Author'] },
+          { y: 2023, row: 'materials', key: true, url: 'http://aii.co.kr/hosting/company/e-book/ecatalog5.php?Dir=56', t: ['ChatGPT 이해와 교수학습 가이드', 'Understanding ChatGPT: A Teaching and Learning Guide'], d: ['인천광역시교육청', 'Incheon Metropolitan City Office of Education'], r: ['기획, 집필', 'Planner and author'] },
+          { y: 2023, row: 'materials', t: ['학생 주도형 영재교육 프로그램(정보과학)', 'Student-Led Programme for Gifted Education (Informatics)'], d: ['한국교육개발원', 'Korean Educational Development Institute (KEDI)'], r: ['집필', 'Author'] },
+          { y: 2023, row: 'materials', url: 'https://www.ice.go.kr/eastasia/na/ntt/selectNttInfo.do?mi=11229&nttSn=3289171', t: ['인천바로알기 리플렛(탐방길 102개)', 'Discovering Incheon Leaflets (102 Walking Routes)'], d: ['인천광역시교육청', 'Incheon Metropolitan City Office of Education'], r: ['집필', 'Author'] },
+          { y: 2023, row: 'materials', url: 'https://www.withplus.live/gyeonggi31', t: ['경기도 3.1운동 반응형 웹게임', 'Web Game on the March First Movement in Gyeonggi Province'], d: ['경기문화재단', 'Gyeonggi Cultural Foundation'], r: ['기획, 집필', 'Planner and author'] },
+          { y: 2020, row: 'materials', key: true, t: ['손끝에서 펼쳐지는 인공지능', 'AI at Your Fingertips'], d: ['초등 인공지능 심화 교과서, 천재교과서', 'Advanced AI textbook for primary schools, Chunjae Textbook'], r: ['집필', 'Author'] },
+        ],
+      },
+    ],
+  },
+
+  // ───────────────────────── 비버챌린지
+  {
+    id: 'bebras', t: ['비버챌린지', 'Bebras Challenge'],
+    groups: [
+      {
+        t: ['국제 문항 워크숍 채택 문항', 'Tasks accepted at the International Bebras Task Workshops'],
+        items: [
+          { y: 2025, row: 'bebras', n: 3, key: true, url: 'https://www.bebras.org/bebras-task-workshops', t: 'Bibimbop, Seoul City Tour, Translation System', tl: 'en', d: '2025-KR-03, 2025-KR-06, 2025-KR-07', r: ['문항 3개', 'Three tasks'] },
+          { y: 2024, row: 'bebras', n: 4, key: true, url: 'https://www.bebras.org/bebras-task-workshops', t: ['Magic Door, BBQ Party, Rock Paper Scissors 외 1개', 'Magic Door, BBQ Party, Rock Paper Scissors and one more'], d: '2024-KR-01, 2024-KR-02, 2024-KR-06, 2024-KR-07', r: ['문항 4개', 'Four tasks'] },
+          { y: 2023, row: 'bebras', n: 3, key: true, url: 'https://www.bebras.org/bebras-task-workshops', t: ['2023년 한국 문항', 'Korean tasks of 2023'], d: '2023-KR-02, 2023-KR-04, 2023-KR-05', r: ['문항 3개', 'Three tasks'] },
+        ],
+      },
+      {
+        t: ['운영', 'Organisation'],
+        items: [
+          { y: [2017, null], row: 'bebras', core: true, t: ['한국비버정보교육연합', 'Bebras Korea'], d: ['한국비버챌린지 운영', 'Running the Bebras Challenge in Korea'], r: ['운영위원', 'Steering committee'] },
+          { y: [2024, null], row: 'bebras', t: 'BIKO', d: ['프로그래밍 온라인 저지 사이트 기획·운영', 'Online judge for learning programming'], r: ['운영위원', 'Steering committee'] },
+          { y: [2022, 2024], row: 'bebras', t: ['온라인 코딩파티 비버스쿨', 'Online Coding Party: Bebras School'], d: ['한국과학창의재단', 'Korea Foundation for the Advancement of Science and Creativity (KOFAC)'], r: ['운영', 'Organiser'] },
+        ],
+      },
+    ],
+  },
+
+  // ───────────────────────── 영재교육
+  {
+    id: 'gifted', t: ['영재교육', 'Gifted education'],
+    groups: [
+      {
+        items: [
+          { y: [2022, null], row: 'gifted', key: true, t: ['인천 지역공동 SW영재학급', 'Incheon Regional Software Class for Gifted Pupils'], d: ['인천석정초등학교 운영. 알고리즘 설계·검증 교육과정, 학생 프로젝트와 경진대회 지도', 'Hosted at Incheon Seokjeong Elementary School. Algorithm design and verification, student projects, competition coaching'], r: ['담당 교사', 'Lead teacher'] },
+          { y: [2020, null], row: 'gifted', t: ['단위학교 영재학급', 'School-based classes for gifted pupils'], d: ['정보(SW) 영역', 'Informatics and software'], r: ['강사', 'Instructor'] },
+          { y: [2018, 2025], row: 'gifted', key: true, t: ['영재교육대상자 선발도구 영재성 검사(정보과학)', 'Aptitude test for selecting gifted pupils (informatics)'], d: ['한국교육개발원', 'Korean Educational Development Institute (KEDI)'], r: ['개발진', 'Development team'] },
+          { y: [2020, 2025], row: 'gifted', t: ['성균관대학교 인문영재교육원', 'Humanities Gifted Education Centre, Sungkyunkwan University'], d: ['정보(SW) 영역', 'Informatics and software'], r: ['강사', 'Instructor'] },
+          { y: 2023, row: 'gifted', t: ['세종정보올림피아드', 'Sejong Informatics Olympiad'], d: ['세종특별자치시교육청. 예선 문항 출제, 본선 문항 검토', 'Sejong Metropolitan City Office of Education. Item writing and review'], r: ['출제, 검토', 'Item writer'] },
+          { t: ['학생 경진대회 지도', 'Student competition coaching'], d: ['청소년 과학토론대회 전국대회 특상, 넥슨 청소년 프로그래밍 챌린지(NYPC), K-EDU 디지털새싹 키재기 페스티벌', 'Youth Science Debate Competition (special prize, national round), Nexon Youth Programming Challenge, K-EDU Digital Saessak Festival'], r: ['지도 교사', 'Coach'] },
+        ],
+      },
+    ],
+  },
+
+  // ───────────────────────── 연수·강연
+  {
+    id: 'training', t: ['연수·강연', 'Training and talks'],
+    groups: [
+      {
+        t: ['초청 강연', 'Invited talks'],
+        items: [
+          { y: 2026, row: 'training', key: true, t: ['컴퓨터과학: ¿ALGOsabes de ALGOritmos?', 'Computer Science: ¿ALGOsabes de ALGOritmos?'], d: ['콜롬비아 초청 교원 연수. 재귀와 동적 계획법을 중심으로 한 알고리즘 수업', 'Training for visiting teachers from Colombia, on recursion and dynamic programming'] },
+          { y: 2025, row: 'training', t: ['정보과학영재교육, 방향을 다시 묻다', 'Rethinking the direction of gifted education in informatics'], d: ['인천 지역공동 SW영재학급, 공동 강연', 'Incheon Regional Software Class for Gifted Pupils, joint talk'], r: ['2025.11.13', '13 November 2025'] },
+          { y: 2025, row: 'training', t: ['챗GPT와 함께 개념기반 탐구수업하기', 'Concept-based inquiry learning with ChatGPT'], d: ['교원 대상 디지털·AI 교육 특강', 'Teacher development in digital and AI education'], r: ['2025.07.02', '2 July 2025'] },
+          { y: 2024, row: 'training', key: true, t: ['AI 디지털교과서의 연착륙을 위해', 'Facilitating the adoption of AI digital textbooks'], d: ['한국인공지능교육학회 동계학술대회 특강', 'Winter Conference of the Korean Association of Artificial Intelligence Education'], r: ['2024.11.30', '30 November 2024'] },
+          { y: 2024, row: 'training', t: ['두 우주 체계에 대한 대화, 두 AI 체계에 대한 대화', 'Dialogue concerning the two chief world systems, dialogue concerning two AI systems'], d: ['지능형 과학실 특강', 'Intelligent Science Classroom lecture'], r: ['2024.11.21', '21 November 2024'] },
+          { y: 2023, row: 'training', t: ['액션컴퓨팅: 계산량', 'Action computing: computational cost'], d: ['한국인공지능교육학회 하계학술대회 강의', 'Summer Conference of the Korean Association of Artificial Intelligence Education'], r: ['2023.08.04', '4 August 2023'] },
+        ],
+      },
+      {
+        t: ['교원·강사 연수', 'Teacher and instructor training'],
+        items: [
+          { y: [2017, null], row: 'training', key: true, t: ['SW·AI 교사 연수', 'Software and AI training for teachers'], d: ['인천광역시교육청, 인천과학교육정보원', 'Incheon Metropolitan City Office of Education, Incheon Institute of Science Education and Information'], r: ['강사', 'Instructor'] },
+          { y: [2017, null], row: 'training', t: ['AI교육 교사연구회', 'Teacher research groups on AI education'], d: ['인천광역시교육청, 한국과학창의재단', 'Incheon Metropolitan City Office of Education, KOFAC'], r: ['운영, 회장(2022, 2023, 2025)', 'Organiser, chair (2022, 2023, 2025)'] },
+          { y: 2026, row: 'training', key: true, t: ['AI 직무역량', 'AI skills for work'], d: ['충남 앵커 늘봄학교 1권역 강사 연수 10차시, 호서대학교 앵커늘봄총괄센터', 'Ten-session course for after-school instructors, Hoseo University'], r: ['주강사', 'Lead instructor'] },
+          { y: 2026, row: 'training', t: ['생성형 AI와 AI 에이전트로 진화하는 늘봄교육', 'After-school education with generative AI and AI agents'], d: ['늘봄 강사 연수', 'Training for after-school instructors'], r: ['2026.10', 'October 2026'] },
+          { y: 2026, row: 'training', url: 'https://emelmusekor.github.io/261028gm/', t: ['수업을 만드는 다섯 걸음', 'Five steps to building a lesson'], d: ['한국글로벌중학교, 샘모루초등학교 교사 연수', 'Teacher training at Korea Global Middle School and Semmoru Elementary School'], r: ['2026.10.28', '28 October 2026'] },
+          { y: 2026, row: 'training', t: ['구글 제미나이로 만드는 나만의 외국어 학습 웹앱', 'Building a language-learning web app with Google Gemini'], d: ['AI 기반 외국어교육 찾아가는 연수, 양촌초등학교와 정각중학교', 'AI in foreign language teaching, Yangchon Elementary School and Jeonggak Middle School'] },
+          { y: [2024, 2026], row: 'training', t: ['늘봄·방과후 강사 연수', 'Training for after-school instructors'], d: ['경인교육대학교. 기초·심화·전문과정, 프로그램 설계와 마이크로티칭', 'Gyeongin National University of Education. Programme design and microteaching'], r: ['운영, 강의', 'Organiser, instructor'] },
+          { y: 2025, row: 'training', t: ['인천 미래채움 SW교육 강사 양성 연수', 'Incheon Mirae Chaeum software instructor course'], r: ['강사', 'Instructor'] },
+          { y: [2024, 2025], row: 'training', t: ['디지털 기반 교육혁신 강좌', 'Digital education innovation courses'], d: ['지식샘터. AI 디지털교과서 기능 이해, 학생 참여 수업 설계', 'Knowledge Spring (Jisiksaemteo). AI digital textbooks and lesson design'], r: ['강사', 'Instructor'] },
+          { y: [2024, 2025], row: 'training', t: ['찾아가는 학교 컨설팅', 'School-based consultancy'], d: ['디지털 기반 교육혁신', 'Digital education innovation'], r: ['학교 코디네이터, 강사', 'Coordinator, instructor'] },
+        ],
+      },
+      {
+        t: ['국제 교류', 'International work'],
+        items: [
+          { y: 2024, row: 'training', t: ['콜롬비아 교원 방문 학교 공개', 'School visit by teachers from Colombia'], d: ['인천광역시교육청 교류협력국', 'Exchange programme, Incheon Metropolitan City Office of Education'], r: ['공개수업', 'Open lesson'] },
+          { y: 2023, row: 'training', t: ['콜롬비아 교원 방문 국외 연수(정보)', 'Training for teachers from Colombia (informatics)'], d: ['인천광역시교육청 교류협력국', 'Exchange programme, Incheon Metropolitan City Office of Education'], r: ['연수 진행', 'Trainer'] },
+          { y: 2023, row: 'training', t: ['국외 선진 SW·AI교육 체험연수', 'Study visit on software and AI education'], d: ['샌프란시스코, 시애틀. 한국과학창의재단', 'San Francisco and Seattle. KOFAC'], r: ['참가', 'Participant'] },
+          { y: 2018, row: 'training', key: true, t: ['첨단교실 스리랑카 현지연수', 'Advanced Classroom training in Sri Lanka'], d: ['한국교육학술정보원', 'Korea Education and Research Information Service (KERIS)'], r: ['SW교육 전문가', 'Software education expert'] },
+        ],
+      },
+    ],
+  },
+
+  // ───────────────────────── 연구·개발
+  {
+    id: 'projects', t: ['연구·개발', 'Projects'],
+    groups: [
+      {
+        t: ['연구 과제', 'Research projects'],
+        items: [
+          { y: [2026, null], row: 'projects', key: true, t: ['EBS AI교육 실습도구 수업용 데이터셋 개발 연구', 'Classroom datasets for EBS AI education tools'], r: ['연구 참여', 'Research team'] },
+          { y: 2026, row: 'projects', key: true, t: ['AI교육 2.0 기반 교육과정-수업-평가 일체화 모형 개발 연구', 'An integrated model of curriculum, teaching and assessment based on AI Education 2.0'], d: ['경인교육대학교 국립대학육성사업', 'National University Development Project, Gyeongin National University of Education'], r: ['공동연구원', 'Co-researcher'] },
+          { y: 2026, row: 'projects', t: ['AI 교육 디지털 콘텐츠 효과성 조사 및 분석 연구', 'A study of the effectiveness of digital content for AI education'], d: ['한국과학창의재단, 건국대학교', 'KOFAC, Konkuk University'], r: ['현장 적용 연구 협조', 'School trial'] },
+        ],
+      },
+      {
+        t: ['수업용 웹 프로그램', 'Classroom software'],
+        shelf: {
+          kind: 'screens',
+          list: [
+            { img: 'web-english.jpg', alt: ['영어 3D 마을에서 캐릭터가 광장에 서 있는 화면', 'A character standing in the plaza of the English 3D village'], url: 'https://emelmusekor.github.io/english3d-g4/' },
+            { img: 'web-safety.jpg', alt: ['지하철 안에서 안전 수칙을 익히는 3D 화면', 'A 3D subway car where pupils learn safety rules'], url: 'https://emelmusekor.github.io/safety3d/' },
+            { img: 'web-fruit.jpg', alt: ['칸막이로 열매를 분류하는 화면', 'Fruit being sorted by a movable divider'], url: 'https://emelmusekor.github.io/ged-interactive/' },
+            { img: 'web-qr.png', alt: ['네모 칸을 칠해 만든 QR코드', 'A QR code painted square by square'], url: 'https://emelmusekor.github.io/saessak-archive/try/qr-pixel-art.html' },
+            { img: 'web-ml.png', alt: ['머신러닝 분류 과정을 보여 주는 산점도', 'A scatter plot showing how a classifier decides'], url: 'https://emelmusekor.github.io/261103gc/web/' },
+          ],
+        },
+        items: [
+          { y: 2026, row: 'projects', key: true, url: 'https://emelmusekor.github.io/english3d-g4/', t: 'English 3D: How Are You?', tl: 'en', d: ['초등 4학년 영어 12개 단원을 3D 마을에서 걸으며 듣고 말하는 게임', 'A 3D village where pupils walk, listen and speak through 12 units of Grade 4 English'] },
+          { y: 2026, row: 'projects', key: true, url: 'https://emelmusekor.github.io/safety3d/', t: ['현장체험학습 안전 길잡이 3D', 'Field Trip Safety Guide 3D'], d: ['학교에서 지하철을 타고 영화관까지 가는 길을 12단계로 미리 걷는 안전 교육 프로그램', 'Pupils rehearse the route from school to the cinema by subway in 12 safety missions'] },
+          { y: 2026, row: 'projects', url: 'https://emelmusekor.github.io/ged-interactive/', t: ['비버의 열매 고르기', 'Beaver’s Fruit Sorting'], d: ['칸막이로 색과 크기의 기준을 정하며 분류 규칙을 찾는 활동', 'Pupils place dividers by colour and size to find a classification rule'] },
+          { y: 2026, row: 'projects', url: 'https://emelmusekor.github.io/saessak-archive/try.html', t: ['디지털새싹 웹 활동지', 'Digital Saessak web worksheets'], d: ['QR코드 픽셀아트, 바코드 이진수 해독, 실시간 항공 지도', 'QR code pixel art, binary barcodes, a live flight map'] },
+          { y: 2026, row: 'projects', url: 'https://emelmusekor.github.io/261103gc/web/', t: ['탐구 실험실: 머신러닝 알고리즘 시각화', 'Machine Learning Lab: Algorithm Visualisations'], d: ['로지스틱 회귀, 결정트리, 랜덤포레스트, K-NN, SVM의 판단 과정을 단계별로 재생', 'Logistic regression, decision trees, random forests, K-NN and SVM, step by step'] },
+          { y: 2026, row: 'projects', url: 'https://emelmusekor.github.io/AI-paradigm-game/', t: ['AI 패러다임: 연구망 전쟁', 'AI Paradigm: Research Network'], d: ['다트머스 회의부터 GPT-3까지 AI 역사의 사건을 카드로 채우는 보드게임', 'A card game about events in AI history, from the Dartmouth workshop to GPT-3'] },
+          { y: 2026, row: 'projects', url: 'https://emelmusekor.github.io/neobank-finance/', t: ['경제·금융 기초와 네오뱅크', 'Basics of Finance and Neobank'], d: ['34개 장의 웹 교재와 학급 경제 시뮬레이터', 'A web textbook of 34 chapters with a classroom economy simulator'] },
+          { y: 2026, row: 'projects', url: 'https://emelmusekor.github.io/histroyofAI/', t: 'History of AI', tl: 'en', d: ['226개 기술로 정리한 인공지능 계보 연표', 'An interactive genealogy of 226 AI techniques'] },
+        ],
+      },
+      {
+        t: ['디지털새싹 프로그램', 'Digital Saessak (national software and AI camps)'],
+        items: [
+          { y: 2026, row: 'projects', t: ['Insight! 데이터 랩', 'Insight! Data Lab'], d: ['고등학교 8차시. 실시간 항공 데이터로 급강하 항공기를 찾는 관제 시스템 만들기', 'High school, 8 sessions. Detecting rapid descents in live flight data'], r: ['개발, 강의', 'Developer, instructor'] },
+          { y: 2026, row: 'projects', t: ['Make! 클래스 마켓', 'Make! Class Market'], d: ['초등 5~6학년 8차시. 바코드와 QR코드의 원리, 네오뱅크로 여는 학급 시장', 'Grades 5–6, 8 sessions. Barcodes, QR codes and a classroom market with a neobank'], r: ['강의, 교재 제작', 'Instructor, materials'] },
+          { y: 2025, row: 'projects', t: ['나도 환경운동가! A.I. 독도 전문가의 강치 프로젝트', 'The Dokdo Sea Lion Project'], d: ['초등학생. 로봇 코딩으로 독도 강치의 길 찾기', 'Primary pupils. Robot coding to guide the sea lions of Dokdo'], r: ['개발', 'Developer'] },
+          { y: 2023, row: 'projects', t: ['시각장애인을 위한 우리 학교 안내봇', 'A School Guide Bot for Visually Impaired People'], d: ['중학교 8차시. AI 음성합성과 이미지 분류로 교내 길 안내 만들기', 'Middle school, 8 sessions. Speech synthesis and image classification'], r: ['개발, 주강사', 'Developer, lead instructor'] },
+        ],
+      },
+      {
+        t: ['원격연수와 해설 영상', 'Online courses and videos'],
+        items: [
+          { y: 2026, row: 'projects', url: 'https://www.youtube.com/watch?v=5_kcdst2oNA', t: ['비버챌린지 2026 그룹 Ⅲ 문항 해설 영상 4편', 'Four videos explaining Bebras 2026 Group III tasks'], d: ['안전한 터널, 상자분류기, 마법 스파이 시트, 하이킹', 'Bebras Korea channel on YouTube'], r: ['대본, 해설', 'Script and narration'] },
+          { y: 2025, row: 'projects', t: ['AI디지털교과서 선정 가이드라인', 'Guidelines for selecting AI digital textbooks'], d: ['인천광역시교육청 원격교육연수원', 'Incheon Office of Education Online Training Institute'], r: ['개발', 'Developer'] },
+          { y: 2023, row: 'projects', t: ['자연어인공지능이 들려주는 미래교실 이야기', 'Natural language AI and the future classroom'], d: ['인천광역시교육청 원격교육연수원', 'Incheon Office of Education Online Training Institute'], r: ['개발', 'Developer'] },
+          { y: 2023, row: 'projects', url: 'https://www.youtube.com/watch?v=bHd9LGlr7R0', t: ['비버챌린지 2023 그룹 Ⅰ 문항 해설 영상 8편', 'Eight videos explaining Bebras 2023 Group I tasks'], d: ['한국비버챌린지 유튜브', 'Bebras Korea channel on YouTube'], r: ['대본, 해설', 'Script and narration'] },
+          { y: 2022, row: 'projects', t: ['초보 김쌤의 게더타운 입문기(입문, 심화)', 'Teacher Kim’s Guide to Gather Town (two courses)'], d: ['비상 티스쿨 원격교육연수원', 'Visang T-School Online Training Institute'], r: ['개발', 'Developer'] },
+          { y: 2020, row: 'projects', t: ['교실에서 바로 쓰는 인공지능', 'AI for immediate use in the classroom'], d: ['인천광역시교육청 원격교육연수원', 'Incheon Office of Education Online Training Institute'], r: ['개발', 'Developer'] },
+          { y: 2019, row: 'projects', t: ['SW교육 담당교원 역량강화', 'Professional development for software teachers'], d: ['한국과학창의재단', 'KOFAC'], r: ['개발', 'Developer'] },
+          { y: 2019, row: 'projects', t: ['내 아이디어를 실현하는 SW교육', 'Turning ideas into software'], d: ['한국교원캠퍼스', 'Korea Teacher Campus'], r: ['개발', 'Developer'] },
+          { y: 2019, row: 'projects', n: 2, t: ['소프트웨어 왕국에서 살아남기, 내 안의 컴퓨팅 사고력을 깨우는 비버챌린지', 'Surviving in the Software Kingdom; Awakening Computational Thinking with Bebras'], d: ['EBS 이솦', 'EBS ISOF'], r: ['개발', 'Developer'] },
+          { y: 2017, row: 'projects', t: ['비브라스챌린지', 'Bebras Challenge'], d: ['정보통신기술센터', 'Information and Communication Technology Centre'], r: ['개발', 'Developer'] },
+        ],
+      },
+    ],
+  },
+
+  // ───────────────────────── 위원·자문
+  {
+    id: 'service', t: ['위원·자문', 'Service'],
+    groups: [
+      {
+        t: ['위원회와 학회', 'Committees and associations'],
+        items: [
+          { y: [2025, 2026], row: 'service', key: true, t: ['국가교육위원회 AI 시대 교육 특별위원회', 'Special Committee on Education in the AI Era, National Education Commission'], d: ['인공지능 교육 정책 제안과 보고서 작성 참여', 'Policy proposals and reports on AI in education'], r: ['위원', 'Member'] },
+          { y: [2026, null], row: 'service', t: ['한국장학재단 AI자기주도멘토링', 'AI Self-Directed Mentoring, Korea Student Aid Foundation'], r: ['자문위원', 'Advisory committee'] },
+          { y: [2023, null], row: 'service', core: true, t: ['한국인공지능교육학회', 'Korean Association of Artificial Intelligence Education'], d: ['학술대회 운영, 논문집 편집', 'Conference organisation, proceedings'], r: ['간사', 'Secretary'] },
+          { y: [2024, 2025], row: 'service', key: true, t: ['초등수학 3~4학년 AI디지털교과서 검정·재검정', 'Approval of AI digital textbooks, primary mathematics Grades 3–4'], d: ['한국과학창의재단', 'KOFAC'], r: ['심의위원', 'Review committee'] },
+        ],
+      },
+      {
+        t: ['검토와 자문', 'Review and advice'],
+        items: [
+          { y: 2026, row: 'service', t: ['「읽걷쓰 AI」 활용 원칙·가이드 초안', 'Draft principles and guide for Read–Walk–Write AI'], d: ['인천광역시교육청', 'Incheon Metropolitan City Office of Education'], r: ['검토위원', 'Reviewer'] },
+          { y: 2026, row: 'service', t: ['초등 AI교육 디지털 콘텐츠 품질·기능 검수', 'Quality review of digital content for primary AI education'], d: ['한국과학창의재단', 'KOFAC'], r: ['검수', 'Reviewer'] },
+          { y: 2026, row: 'service', t: ['대학 교양교육 델파이 조사', 'Delphi study on general education in universities'], d: ['한림대학교', 'Hallym University'], r: ['전문가 패널', 'Expert panel'] },
+          { y: 2026, row: 'service', t: ['청람2050 교육 자문', 'Cheongram 2050 education plan'], d: ['인천청람초등학교', 'Incheon Cheongram Elementary School'], r: ['자문', 'Adviser'] },
+          { y: 2025, row: 'service', t: ['AI기본사회, 교육의 대전환: AI교육 2.0 미래를 설계하다', 'AI as a Foundation of Society: Designing the Future of AI Education 2.0'], d: ['정책연구보고서, 한국인공지능교육학회', 'Policy report, Korean Association of Artificial Intelligence Education'], r: ['검토진', 'Reviewer'] },
+        ],
+      },
+      {
+        t: ['학교 사업과 행사', 'School programmes and events'],
+        items: [
+          { y: [2019, null], row: 'service', t: ['미래채움 SW교육페스티벌', 'Mirae Chaeum Software Education Festival'], d: ['인천광역시', 'Incheon Metropolitan City'], r: ['기획, 운영, 사회', 'Planning, hosting'] },
+          { y: 2024, row: 'service', t: ['디지털교육 선도학교', 'Digital Education Leading School'], d: ['인천석정초등학교, 한국과학창의재단', 'Incheon Seokjeong Elementary School, KOFAC'], r: ['담당 교원', 'Lead teacher'] },
+          { y: 2024, row: 'service', t: ['에코스마트팜 구축 사업', 'Eco-Smart Farm Project'], d: ['인천광역시교육청', 'Incheon Metropolitan City Office of Education'], r: ['운영', 'Organiser'] },
+          { y: 2023, row: 'service', t: ['AI정보교육실 구축 사업', 'AI and Informatics Classroom Project'], d: ['인천광역시교육청', 'Incheon Metropolitan City Office of Education'], r: ['운영', 'Organiser'] },
+          { y: [2018, 2023], row: 'service', t: ['SW교육 선도학교, SW·AI 중점학교', 'Software Education Leading Schools, Software and AI Focus Schools'], r: ['운영', 'Organiser'] },
+          { y: [2019, 2021], row: 'service', t: ['한국메이커&코딩경진대회', 'Korea Maker & Coding Competition'], d: ['교육부, (사)에듀테크산업협회', 'Ministry of Education, EdTech Industry Association'], r: ['운영위원', 'Steering committee'] },
+        ],
+      },
+    ],
+  },
+
+  // ───────────────────────── 수상
+  {
+    id: 'awards', t: ['수상', 'Awards'],
+    groups: [
+      {
+        items: [
+          { y: 2024, row: 'awards', key: true, t: ['정보교육 유공 표창', 'Commendation for contributions to informatics education'], d: ['교육부', 'Ministry of Education'], r: ['교육부장관상', 'Minister’s award'] },
+          { y: 2022, row: 'awards', t: ['제4회 공공데이터 분석 활용 대회', 'Fourth Public Data Analysis Competition'], d: ['진학 도우미: 나의 학교는?', 'School admissions guide: Which school is mine?'], r: ['장려', 'Honourable mention'] },
+          { y: 2019, row: 'awards', key: true, t: ['제1회 SW교육 우수사례 공모전', 'First Software Education Best Practice Competition'], d: ['생활 속 재난안전 문제를 절차적으로 해결하기', 'Solving everyday disaster safety problems step by step'], r: ['최우수', 'Grand prize'] },
+          { y: 2019, row: 'awards', t: ['제2회 팩트체킹 공모전', 'Second Fact-Checking Competition'], d: ['Dialogo Sopra I due Massimi Sistemi la stempa', 'Dialogo Sopra I due Massimi Sistemi la stempa'], r: ['에세이 부문 우수', 'Excellence award, essay'] },
+          { y: 2015, row: 'awards', t: ['비만 예방 및 관리 사업 공모전', 'Obesity Prevention and Management Competition'], d: ['국민건강보험공단', 'National Health Insurance Service'], r: ['우수', 'Excellence award'] },
+        ],
+      },
+    ],
+  },
+];
+
+// 강의 안내문이나 자료집에 옮겨 쓰는 소개글
+export const bio = [
+  {
+    t: ['짧은 글', 'Short'],
+    x: [
+      '인천석정초등학교 교사이자 가천대학교 교육대학원 AI융합전공 겸임교수. 경인교육대학교 교육전문대학원에서 컴퓨터교육 박사과정을 수료했다.',
+      'Doyong Kim teaches at Incheon Seokjeong Elementary School and is an adjunct professor of AI convergence education at Gachon University, Korea.',
+    ],
+  },
+  {
+    t: ['긴 글', 'Long'],
+    x: [
+      '2015년부터 인천에서 초등학생을 가르치고 있다. 인천석정초등학교에서 지역공동 SW영재학급을 맡고 있으며, 가천대학교 교육대학원 AI융합전공 겸임교수와 경인교육대학교 컴퓨터교육과 강사로 교사와 예비 교사를 가르친다. 한국비버정보교육연합 운영위원으로 활동하면서 비버챌린지 국제 문항 워크숍에서 문항 10개가 채택되었고, 국가교육위원회 AI 시대 교육 특별위원회 위원을 지냈다. 지은 책으로 『챗GPT와 썸타기』(공저, 2023 세종도서 학술부문), 『엄마, 학교 다녀오겠습니다』, 『인공지능은 처음이라』(공저) 등이 있다.',
+      'Doyong Kim has taught primary school pupils in Incheon, Korea, since 2015 and leads the regional software class for gifted pupils at Incheon Seokjeong Elementary School. Kim also teaches teachers and future teachers as an adjunct professor of AI convergence education at Gachon University and a lecturer at Gyeongin National University of Education. Ten tasks by Kim have been accepted at the International Bebras Task Workshops, and Kim served on the National Education Commission’s Special Committee on Education in the AI Era. Books include Getting to Know ChatGPT (co-author, 2023 Sejong Book) and Mum, I’m Off to School.',
+    ],
+  },
+];
+export const photo = { url: 'Profiles.png', t: ['프로필 사진', 'Portrait photo'], get: ['내려받기', 'Download'] };
+
+export const quote = [
+  '계산은 보통 종이에 기호를 적어서 한다. 이 종이가 어린이의 산수 공책처럼 네모 칸으로 나뉘어 있다고 해 두자.',
+  'Computing is normally done by writing certain symbols on paper. We may suppose this paper is divided into squares like a child’s arithmetic book.',
+];
+export const quoteFrom = ['앨런 튜링, 1936', 'Alan Turing, 1936'];
