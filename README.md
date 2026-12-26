@@ -20,4 +20,5 @@
 - `src/name.mjs`, `src/glyphs.json` 이름을 획순대로 쓰는 그림
 - `styles.css`, `app.js` 화면 모양과 동작
 - `img/` 책 표지, 수업용 프로그램 화면, 공유 그림
+- `film/` 집필 중인 책 영상, 첫 화면, 한 장 그림, 작은 공책 그림. 책 목록과 장면 시각은 `src/cv.mjs`의 `film`
 - `fonts/` 제목 글꼴(마루 부리, SIL Open Font License 1.1)

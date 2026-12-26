@@ -6,7 +6,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { years, updated, person, rows, sections, bio, photo, quote, quoteFrom } from './cv.mjs';
+import { years, updated, person, rows, sections, bio, photo, film, quote, quoteFrom } from './cv.mjs';
 import { letters } from './name.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -43,6 +43,11 @@ const ui = {
   openAll: ['모두 펼치기', 'Show all'],
   shutAll: ['모두 접기', 'Hide all'],
   logHint: ['숫자는 그달 강의 횟수', 'Sessions per month'],
+  play: ['재생', 'Play'],
+  stop: ['멈추기', 'Pause'],
+  again: ['다시 보기', 'Play again'],
+  sheet: ['한 장으로 보기', 'See it on one sheet'],
+  vol: [n => `${n}권`, n => `Vol. ${n}`],
   caseHint: ['숫자는 그달에 시작한 건수', 'Items by starting month'],
 };
 export const pdfName = [['kim-doyong-cv.pdf', 'kim-doyong-cv-selected.pdf'], ['doyong-kim-cv-en.pdf', 'doyong-kim-cv-en-selected.pdf']];
@@ -95,6 +100,24 @@ ${tr}
 </tbody>
 </table>
 </section>`;
+
+  // 집필 중인 책 영상: 영상의 모눈 한 칸이 연도표 한 칸과 같은 크기
+  const file = film.src[L], ext = f => `${f}?v=${hash(f)}`;
+  const books = all.filter(i => i.wip && i.row === 'books');
+  const reel = !fs.existsSync(path.join(root, file + '.mp4')) ? '' : `<section class="film" id="film">
+<h2>${esc(T(film.t))}</h2>
+<video class="reel" width="1154" height="1442" poster="${ext(file + '.webp')}" preload="none" muted playsinline controls aria-label="${esc(T(film.label))}"><source src="${ext(file + '.mp4')}" type="video/mp4"></video>
+<div class="note">
+<p class="name-s">${esc(T(film.name))}</p>
+<ol class="vols">${books.map((b, i) => `<li><span>${T(ui.vol)(i + 1)}</span>${esc(T(b.t))}</li>`).join('')}</ol>
+<p class="by">${esc(T(books[0].r))}</p>
+<div class="ctl">
+<div class="pages" data-all="${film.at[L][9]}" style="background-image:url(${ext(file + '-map.webp')})">${film.pages.map((g, i) => `<button type="button" data-t="${film.at[L][i]}" title="${esc(T(g))}" aria-label="${esc(T(g))}"></button>`).join('')}<i class="eye"></i></div>
+<p class="acts"><button type="button" class="act play" data-play="${T(ui.play)}" data-stop="${T(ui.stop)}" data-again="${T(ui.again)}">${T(ui.play)}</button><a class="act" href="${ext(file + '-sheet.png')}">${T(ui.sheet)}</a></p>
+</div>
+</div>
+</section>
+`;
 
   // 목록
   const item = (i, prev) => {
@@ -202,7 +225,7 @@ ${person.posts.map(p => `<p class="post">${esc(T(p))}</p>`).join('\n')}
 </div>
 </header>
 ${map}
-<main>
+${reel}<main>
 ${body}
 
 ${bios}

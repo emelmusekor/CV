@@ -579,6 +579,29 @@ export const bio = [
 ];
 export const photo = { url: 'Profiles.png', t: ['프로필 사진', 'Portrait photo'], get: ['내려받기', 'Download'] };
 
+// 집필 중인 책 영상: 연도표 바로 아래에 나온다. 책 목록은 위 books 의 wip 항목을 그대로 쓴다
+//   src    film 폴더의 파일 이름 앞부분 (.mp4 영상, .webp 첫 화면, -sheet.png 한 장 그림, -map.webp 작은 공책)
+//   at     화면 아홉 개가 시작하는 때(초), 마지막 숫자는 공책 전체가 보이기 시작하는 때
+//   pages  화면마다 하는 말
+export const film = {
+  t: ['집필 중인 책', 'Books in preparation'],
+  name: ['데이터로 학습한다는 착각', 'The Illusion of Learning from Data'],
+  label: ['컴퓨터를 구합니다, 소리 없는 영상 1분 15초', 'A Computer Wanted, silent film, 1 minute 15 seconds'],
+  src: ['film/computer-ko', 'film/computer-en'],
+  at: [[0, 5.75, 14.43, 21.88, 30.16, 37.58, 47.67, 55.65, 64.67, 71.02], []],
+  pages: [
+    ['1892년 뉴욕타임스 공고. 컴퓨터는 사람의 직업이었습니다.', 'A notice in The New York Times, 1892. Computer was a job for people.'],
+    ['1936년 튜링. 표 네 줄이면 0과 1을 번갈아 계속 씁니다.', 'Turing, 1936. Four lines of a table write 0 and 1 in turn, without end.'],
+    ['1936년 튜링. 이제 이 컴퓨터의 일을 할 기계를 만들 수 있다. 여기 적힌 컴퓨터도 사람입니다.', 'Turing, 1936. We may now construct a machine to do the work of this computer. This computer is a person too.'],
+    ['1950년 튜링. 사람인 척하는 기계는 덧셈도 일부러 틀리게 합니다.', 'Turing, 1950. A machine posing as a person gets a sum wrong on purpose.'],
+    ['2025년. 사람인 척하라고만 시킨 AI에게 사람들은 100번 중 36번 속았습니다.', '2025. Told only to pass as human, an AI fooled people 36 times in 100.'],
+    ['2025년. 열아홉 살 말투까지 시킨 AI에게 사람들은 100번 중 73번 속았습니다.', '2025. Told to talk like a nineteen-year-old, it fooled people 73 times in 100.'],
+    ['2026년. AI가 해도 되는지 물으면 사람은 100번 중 97번 승인했습니다.', '2026. When an AI asked for permission, people approved 97 times in 100.'],
+    ['네 번 읽으면 40%, 한 번 읽고 세 번 떠올리면 61%. 일주일 뒤에 기억한 양입니다.', 'Read four times, 40%. Read once and recalled three times, 61%. What students remembered a week later.'],
+    ['무엇을 만들었는가와 무엇을 배웠는가는 다른 질문입니다.', 'What you made and what you learned are different questions.'],
+  ],
+};
+
 export const quote = [
   '계산은 보통 종이에 기호를 적어서 한다. 이 종이가 어린이의 산수 공책처럼 네모 칸으로 나뉘어 있다고 해 두자.',
   'Computing is normally done by writing certain symbols on paper. We may suppose this paper is divided into squares like a child’s arithmetic book.',

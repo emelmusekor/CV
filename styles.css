@@ -82,6 +82,29 @@ b{font-weight:600}
  @keyframes fill{from{background:var(--paper);color:var(--paper)}}
 }
 
+/* 집필 중인 책과 영상: 연도표와 같은 세로줄에 놓는다. 영상의 모눈 한 칸이 연도표 한 칸 */
+.film{display:grid;grid-template-columns:calc(var(--u)*4) calc(var(--u)*12 + 1px) minmax(0,1fr);margin-top:calc(var(--u)*2)}
+.film h2,.name-s{font:700 27px/1.35 var(--buri);letter-spacing:-.01em}
+.film h2{padding-right:12px}
+.reel{display:block;width:calc(var(--u)*12 + 1px);height:calc(var(--u)*15 + 1px);cursor:pointer}
+.note{display:flex;flex-direction:column;padding-left:calc(var(--u)*.5)}
+.vols{margin-top:14px;font-size:17px;font-weight:500}
+.vols li{display:flex;gap:.75em;padding:4px 0;line-height:1.5}
+.vols span{flex:none;color:var(--soft);font-weight:400}
+.by{margin-top:10px;color:var(--soft)}
+.ctl{display:flex;align-items:flex-end;gap:calc(var(--u)*.5);margin-top:auto}
+.pages{--c:0;--r:0;position:relative;flex:none;display:none;grid-template:repeat(3,1fr)/repeat(3,1fr);width:calc(var(--u)*4 + 1px);height:calc(var(--u)*5 + 1px);background:0 0/100% 100% no-repeat}
+.pages button{background:rgba(255,255,255,.72);transition:background .5s}
+.pages .seen{background:none}
+.pages button:hover{background:rgba(156,203,184,.4)}
+.eye{position:absolute;left:0;top:0;width:calc(100%/3);height:calc(100%/3);border:3px solid #e03423;pointer-events:none;transform:translate(calc(var(--c)*100%),calc(var(--r)*100%));transition:transform .7s cubic-bezier(.6,0,.3,1),width 1.2s cubic-bezier(.6,0,.3,1),height 1.2s cubic-bezier(.6,0,.3,1)}
+.whole .eye{width:100%;height:100%;transform:none}
+.acts{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.play{display:none}
+.live .pages{display:grid}
+.live .play{display:block}
+@media (prefers-reduced-motion:reduce){.eye,.pages button{transition:none}}
+
 /* 목록 */
 main{margin-top:calc(var(--u)*1.25)}
 .sec{display:grid;grid-template-columns:calc(var(--u)*4) minmax(0,1fr);padding-top:calc(var(--u)*1.25)}
@@ -155,6 +178,7 @@ cite{font-style:normal}
  .map tbody th{font-size:15px}.map td a{font-size:16px}.hint,.say,.map .hint{font-size:13px}.map thead th{font-size:12px}
  .field{font-size:14px}.links{margin-top:4px}
  .next{padding:10px;font-size:13px}
+ .film h2,.name-s{font-size:22px}.vols{font-size:15px}
 }
 
 /* 휴대전화와 좁은 화면: 열두 칸 */
@@ -180,6 +204,10 @@ cite{font-style:normal}
  .map .say{grid-column:1/13;grid-row:2;padding:0 0 7px;font-size:14px}
  .map tbody td:not(.say){grid-row:3;width:calc(var(--u) + 1px);height:calc(var(--u) + 1px)}
  .map td a{height:100%;font-size:15px}
+ .film{display:block;margin-top:44px}
+ .film h2{margin-bottom:12px;padding:0;font-size:25px}
+ .note{padding:16px 0 0}.name-s{font-size:21px}.vols{margin-top:8px;font-size:16.5px}.by{margin-top:6px;font-size:15px}
+ .ctl{margin-top:18px;gap:18px}
  main{margin-top:20px}
  .sec{display:block;padding-top:44px}
  .sec h2{position:static;margin-bottom:12px;font-size:25px}
@@ -216,7 +244,7 @@ cite{font-style:normal}
  :root{--u:7.55mm;--soft:#444}
  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  body{font-size:8.6pt;line-height:1.5}
- .bar,.cite,.map .hint,#bio,.upd{display:none}
+ .bar,.cite,.map .hint,.film,#bio,.upd{display:none}
  .pen,.guide{display:none}
  .doi{display:inline}
  .next{padding:2.2mm;font-size:7.6pt}
