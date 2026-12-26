@@ -18,12 +18,12 @@
   let lit;
   const clear = () => {
     if (!lit) return;
-    lit.say.textContent = lit.keep; lit.say.classList.remove('read'); lit.head.classList.remove('read'); lit = null;
+    lit.say.innerHTML = lit.keep; lit.say.classList.remove('read'); lit.head.classList.remove('read'); lit = null;
   };
   const read = a => {
     clear();
     const say = $('.say span', a.closest('tr')); const head = $(`th[data-y="${a.dataset.year}"]`, map);
-    lit = { say, head, keep: say.textContent };
+    lit = { say, head, keep: say.innerHTML };
     say.textContent = a.dataset.say; say.classList.add('read'); head.classList.add('read');
   };
   const cell = e => e.target.closest('a[data-say]');
@@ -37,11 +37,25 @@
     const hits = $$(`.it[data-row="${a.dataset.row}"]`).filter(i => +i.dataset.a <= y && y <= +i.dataset.b);
     if (!hits.length) return;
     e.preventDefault();
-    if (hits.some(i => !i.offsetParent)) show('all');
+    // 강의 기록이 있으면 그해 목록을 펼쳐서 보여 준다
+    const year = hits.map(i => i.closest('details')).find(Boolean); if (year) year.open = true;
+    const goal = year ? hits.filter(i => year.contains(i)) : hits;
+    if (goal.some(i => !i.offsetParent)) show('all');
     $$('.hit').forEach(i => i.classList.remove('hit'));
-    hits[0].scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
-    requestAnimationFrame(() => hits.forEach(i => i.classList.add('hit')));
+    (year ? $('summary', year) : goal[0]).scrollIntoView({ block: year ? 'start' : 'center', behavior: calm ? 'auto' : 'smooth' });
+    requestAnimationFrame(() => goal.forEach(i => i.classList.add('hit')));
   });
+
+  // 기록 모두 펼치기. 인쇄할 때는 모두 펼친다
+  const years = $$('.yr');
+  $$('.log').forEach(log => {
+    const mine = $$('.yr', log), every = $('.every', log); const full = () => mine.every(d => d.open);
+    every.addEventListener('click', () => { const v = !full(); mine.forEach(d => { d.open = v; }); });
+    mine.forEach(d => d.addEventListener('toggle', () => { every.textContent = full() ? every.dataset.shut : every.dataset.open; }));
+  });
+  let was = [];
+  addEventListener('beforeprint', () => { if (document.documentElement.classList.contains('pick')) return; was = years.filter(d => !d.open); was.forEach(d => { d.open = true; }); });
+  addEventListener('afterprint', () => { was.forEach(d => { d.open = false; }); was = []; });
 
   // 이름을 누르면 다시 쓴다
   $('#name').addEventListener('click', e => { const h = e.currentTarget; h.classList.add('wait'); void h.offsetWidth; h.classList.remove('wait'); });

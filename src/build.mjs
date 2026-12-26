@@ -34,15 +34,31 @@ const ui = {
   bio: ['소개글', 'Biography'],
   face: ['김도용', 'Portrait of Doyong Kim'],
   lang: ['언어', 'Language'],
+  months: [['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'], ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']],
+  times: [n => `${n}회`, n => (n === 1 ? '1 session' : `${n} sessions`)],
+  cases: [n => `${n}건`, n => (n === 1 ? '1 item' : `${n} items`)],
+  open: ['펼치기', 'Show'],
+  shut: ['접기', 'Hide'],
+  openAll: ['모두 펼치기', 'Show all'],
+  shutAll: ['모두 접기', 'Hide all'],
+  logHint: ['숫자는 그달 강의 횟수', 'Sessions per month'],
+  caseHint: ['숫자는 그달에 시작한 건수', 'Items by starting month'],
 };
 export const pdfName = [['kim-doyong-cv.pdf', 'kim-doyong-cv-selected.pdf'], ['doyong-kim-cv-en.pdf', 'doyong-kim-cv-en-selected.pdf']];
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>').replace(/\d{4}-KR-\d\d/g, '<span class="nw">$&</span>');
+// 낫표는 글자 폭의 절반이 빈칸이라 그 빈칸을 없앤다
+const nat = s => s.replace(/[「『]/g, '<span class="lb">$&</span>').replace(/[」』]/g, '<span class="rb">$&</span>');
+const rich = s => nat(esc(s)).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\*(.+?)\*/g, '<i>$1</i>').replace(/\d{4}-KR-\d\d/g, '<span class="nw">$&</span>');
 const from = y => (Array.isArray(y) ? y[0] : y);
 const to = y => (Array.isArray(y) ? (y[1] ?? years.to) : y);
-const count = i => i.n ?? (Array.isArray(i.y) ? 0 : 1);
-const all = sections.flatMap(s => s.groups.flatMap(g => g.items));
+// n 이 { 2019: 2, 2020: 1 } 처럼 적혀 있으면 해마다 다른 개수로 센다
+const count = (i, y) => (i.n && typeof i.n === 'object' ? i.n[y] ?? 0 : i.n ?? (Array.isArray(i.y) ? 0 : 1));
+// 기록 한 줄(d: 날짜들)을 다른 항목과 같은 모양으로 바꾼다. 강의는 하루가 1회, one 이 붙은 묶음은 한 줄이 1건
+const days = r => r.d.trim().split(/\s+/);
+const rec = (g, r) => ({ ...r, row: g.row, n: g.one ? 1 : days(r).length });
+const itemsOf = g => [...(g.items || []), ...(g.log || []).map(r => rec(g, r))];
+const all = sections.flatMap(s => s.groups.flatMap(itemsOf));
 
 function page(L) {
   const T = v => (Array.isArray(v) ? v[L] : v) ?? '';
@@ -61,12 +77,12 @@ function page(L) {
     const tds = ys.map((y, c) => {
       const act = mine.filter(i => from(i.y) <= y && y <= to(i.y));
       if (!act.length) return '<td role="cell"></td>';
-      const n = act.reduce((a, i) => a + count(i), 0);
-      const list = [...act].sort((a, b) => (count(b) ? 1 : 0) - (count(a) ? 1 : 0)).map(i => T(i.t));
+      const n = act.reduce((a, i) => a + count(i, y), 0);
+      const list = [...act].sort((a, b) => (count(b, y) ? 1 : 0) - (count(a, y) ? 1 : 0)).map(i => T(i.t));
       const say = list.slice(0, 2).join(', ') + (list.length > 2 ? T(ui.more)(list.length - 2) : '');
       return `<td role="cell" class="on" style="--c:${c}"><a href="#${r.to}" data-row="${r.id}" data-year="${y}" data-say="${esc(say)}" aria-label="${esc(T(ui.cell)(T(r.t), y, n))}">${n || ''}</a></td>`;
     }).join('');
-    return `<tr role="row"><th role="rowheader" scope="row"><a href="#${r.to}">${esc(T(r.t))}</a></th>${tds}<td role="cell" class="say"><span>${esc(T(r.say))}</span></td></tr>`;
+    return `<tr role="row"><th role="rowheader" scope="row"><a href="#${r.to}">${esc(T(r.t))}</a></th>${tds}<td role="cell" class="say"><span>${nat(esc(T(r.say)))}</span></td></tr>`;
   }).join('\n');
   const map = `<section class="map" aria-label="${T(ui.map)}" style="--w:${Math.max(0, word.end - 0.9).toFixed(2)}s">
 <table role="table">
@@ -90,12 +106,37 @@ ${tr}
     const foreign = l => (l && l !== lang ? ` lang="${l}"` : '');
     return `<li class="${cls}"${at}><span class="y${same ? ' same' : ''}">${y}</span><div class="m"><p class="t"${foreign(i.tl)}>${i.key ? `<span class="vh">${T(ui.key)} </span>` : ''}${t}</p>${i.d || doi ? `<p class="d"${foreign(i.dl)}>${rich(T(i.d))}${doi}</p>` : ''}</div><div class="r">${i.r ? `<span>${esc(T(i.r))}</span>` : ''}${cite}</div></li>`;
   };
+  // 강의 기록과 심사·자문 기록: 한 해가 한 줄, 한 달이 한 칸. 줄을 누르면 그해 목록이 펼쳐진다
+  const md = v => {
+    const [m, d] = v.split('-').map(Number);
+    if (L) return `${d ? d + ' ' : ''}${ui.months[1][m - 1]}`;
+    return d ? `${String(m).padStart(2, '0')}.${String(d).padStart(2, '0')}` : `${m}월`;
+  };
+  const log = g => {
+    const unit = T(g.one ? ui.cases : ui.times);
+    const list = [...new Set(g.log.map(r => r.y))].sort((a, b) => b - a).map(y => {
+      const mine = g.log.filter(r => r.y === y).sort((a, b) => days(b)[0].localeCompare(days(a)[0]));
+      const by = Array(12).fill(0);
+      mine.forEach(r => (g.one ? days(r).slice(0, 1) : days(r)).forEach(d => { by[+d.slice(0, 2) - 1]++; }));
+      const n = by.reduce((a, b) => a + b, 0);
+      const lis = mine.map(r => {
+        const D = days(r), a = md(D[0]), b = md(D[D.length - 1]);
+        const right = [!g.one && D.length > 1 ? unit(D.length) : '', esc(T(r.r))].filter(Boolean).join(', ');
+        return `<li class="it rec" data-row="${g.row}" data-a="${y}" data-b="${y}" data-n="${g.one ? 1 : D.length}"><span class="y">${a === b ? a : (L && a.includes(' ') && b.endsWith(a.split(' ')[1]) ? a.split(' ')[0] : a) + dash + b}</span><div class="m"><p class="t">${rich(T(r.t))}</p>${r.p ? `<p class="d">${rich(T(r.p))}</p>` : ''}</div><div class="r">${right ? `<span>${right}</span>` : ''}</div></li>`;
+      }).join('\n');
+      const cells = by.map(v => `<span class="${v ? 'mo on' : 'mo'}" aria-hidden="true">${v || ''}</span>`).join('');
+      return `<details class="yr" data-year="${y}"><summary><span class="y">${y}</span>${cells}<span class="n"><b>${unit(n)}</b> <span class="u"><span class="o">${T(ui.open)}</span><span class="c">${T(ui.shut)}</span></span></span></summary>\n<ol class="list">\n${lis}\n</ol></details>`;
+    }).join('\n');
+    const head = ui.months[L].map((m, i) => `<span class="mo" aria-hidden="true">${L ? m : i + 1}</span>`).join('');
+    return `<div class="log"><div class="mos"><button type="button" class="act every" data-open="${T(ui.openAll)}" data-shut="${T(ui.shutAll)}">${T(ui.openAll)}</button>${head}<span class="hint">${T(g.one ? ui.caseHint : ui.logHint)}</span></div>\n${list}</div>`;
+  };
   const shelf = s => (s ? `<ul class="shelf ${s.kind}">${s.list.map(b => `<li><a href="${esc(b.url)}"><img src="img/${b.img}" alt="${esc(T(b.alt))}"></a></li>`).join('')}</ul>\n` : '');
   const body = sections.map(s => {
     const groups = s.groups.map(g => {
-      let prev; const lis = g.items.map(i => { const h = item(i, prev); prev = span(i.y); return h; }).join('\n');
-      const some = g.items.some(i => i.key || i.core);
-      return `<div class="g${some ? '' : ' none'}">\n${g.t ? `<h3>${esc(T(g.t))}</h3>\n` : ''}${shelf(g.shelf)}<ol class="list">\n${lis}\n</ol>\n</div>`;
+      let prev; const lis = (g.items || []).map(i => { const h = item(i, prev); prev = span(i.y); return h; }).join('\n');
+      // 대표 실적만 볼 때는 강의 기록만 남기고 심사·자문 기록은 숨긴다
+      const some = (g.log && !g.one) || (g.items || []).some(i => i.key || i.core);
+      return `<div class="g${some ? '' : ' none'}">\n${g.t ? `<h3>${esc(T(g.t))}</h3>\n` : ''}${shelf(g.shelf)}${lis ? `<ol class="list">\n${lis}\n</ol>\n` : ''}${g.log ? log(g) + '\n' : ''}</div>`;
     }).join('\n');
     return `<section class="sec" id="${s.id}">\n<h2>${esc(T(s.t))}</h2>\n<div class="in">\n${shelf(s.shelf)}${groups}\n</div>\n</section>`;
   }).join('\n\n');
@@ -103,7 +144,7 @@ ${tr}
   const bios = `<section class="sec" id="bio">
 <h2>${T(ui.bio)}</h2>
 <div class="in"><ol class="list">
-${bio.map(b => `<li class="it core"><span class="y">${esc(T(b.t))}</span><p class="m">${esc(T(b.x))}</p><div class="r"><button type="button" class="act" data-copy="${esc(T(b.x))}">${T(ui.copy)}</button></div></li>`).join('\n')}
+${bio.map(b => `<li class="it core"><span class="y">${esc(T(b.t))}</span><p class="m">${nat(esc(T(b.x)))}</p><div class="r"><button type="button" class="act" data-copy="${esc(T(b.x))}">${T(ui.copy)}</button></div></li>`).join('\n')}
 <li class="it core shot"><span class="y">${T(photo.t)}</span><p class="m"><img src="${photo.url}" alt="${T(ui.face)}" loading="lazy" width="1335" height="1304"></p><div class="r"><a class="act" href="${photo.url}" download="${L ? 'doyong-kim.png' : '김도용.png'}">${T(photo.get)}</a></div></li>
 </ol></div>
 </section>`;
@@ -215,6 +256,7 @@ if (process.argv.includes('--pdf')) {
         while (document.readyState !== 'complete' || location.href === 'about:blank') await new Promise(r => setTimeout(r, 50));
         const imgs = [...document.images]; imgs.forEach(i => { i.loading = 'eager'; });
         await Promise.all(imgs.map(i => i.decode().catch(() => 0)));
+        if (!document.documentElement.classList.contains('pick')) document.querySelectorAll('details').forEach(d => { d.open = true; });
         document.body.offsetHeight; await document.fonts.ready;
         return [...document.fonts].filter(f => f.status === 'loaded').length + '/' + imgs.filter(i => i.naturalWidth).length + '/' + imgs.length; })()` }, sessionId);
       const { data } = await call('Page.printToPDF', { printBackground: true, preferCSSPageSize: true, generateDocumentOutline: true }, sessionId);

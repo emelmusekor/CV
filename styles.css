@@ -75,7 +75,7 @@ b{font-weight:600}
 .map td a:hover,.map td a:focus-visible{position:relative;z-index:1;outline:3px solid var(--line);outline-offset:0}
 .hint,.say{padding-left:calc(var(--u)*.5);color:var(--soft);font-size:15px;line-height:1.4}
 .map .hint{font-size:14px}
-.say span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.say>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .say .read{color:var(--ink)}
 @media screen and (prefers-reduced-motion:no-preference){
  .on a{animation:fill .28s both ease-out;animation-delay:calc(var(--w,1s) + var(--c)*65ms)}
@@ -97,6 +97,7 @@ main{margin-top:calc(var(--u)*1.25)}
 .d b{color:var(--ink)}
 .doi{display:none}
 .nw{white-space:nowrap}
+.lb{margin-left:-.5em}.rb{margin-right:-.5em}
 .r{display:flex;flex-direction:column;align-items:flex-start;padding-left:calc(var(--u)*.5)}
 .cite,.act{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1.5px;text-underline-offset:4px}
 .cite:hover,.act:hover{background:var(--wash)}
@@ -116,8 +117,31 @@ main{margin-top:calc(var(--u)*1.25)}
 .screens{margin-top:12px}
 .screens img{width:100%;height:100%;object-fit:cover}
 
+/* 강의 기록: 한 해가 한 줄, 한 달이 한 칸 */
+.log{margin:4px 0 24px}
+.mos,.yr summary{display:grid;grid-template-columns:calc(var(--u)*3) repeat(12,var(--u)) minmax(0,1fr);align-items:center}
+.mos{height:calc(var(--u)*.75)}
+.mos .act{justify-self:start;font-size:15px}
+.mos .mo{text-align:center;font-size:14px;color:var(--soft)}
+.log .hint,.log .n{padding-left:calc(var(--u)*1.5)}
+.log .hint{font-size:14px}
+.yr summary{height:var(--u);cursor:pointer;list-style:none}
+.yr summary::-webkit-details-marker{display:none}
+.yr summary .mo{display:flex;align-items:center;justify-content:center;width:calc(var(--u) + 1px);height:calc(var(--u) + 1px);margin-top:1px;border:1px solid var(--line);font-size:18px;font-weight:500}
+.yr summary .on{background:var(--ink);color:#fff}
+.yr summary .y{color:var(--ink);font-size:17px;font-weight:500}
+.log .n{white-space:nowrap}
+.log .n b{display:inline-block;min-width:3.1em;font-weight:500}
+:lang(en) .log .n b{min-width:5.6em}
+.u{text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1.5px;text-underline-offset:4px}
+.yr:not([open]) .c,.yr[open] .o{display:none}
+.yr summary:hover .u,.yr summary:hover .y{background:var(--wash)}
+.yr .list{padding:14px 0 26px}
+.rec .t{font-size:16px}
+.rec .d{font-size:15px}
+
 /* 대표 실적만 보기 */
-.pick .it:not(.key,.core),.pick .none,.pick .key::before{display:none}
+.pick .it:not(.key,.core,.rec),.pick .none,.pick .key::before{display:none}
 .pick .y.same{opacity:1}
 
 footer{display:grid;grid-template-columns:calc(var(--u)*4) minmax(0,1fr);margin-top:calc(var(--u)*2);padding-bottom:var(--u);color:var(--soft);font-size:15px}
@@ -172,6 +196,13 @@ cite{font-style:normal}
  .key::before{display:none}
  .key .t::before{content:"";display:inline-block;width:9px;height:9px;margin-right:7px;background:var(--ink)}
  .pick .key .t::before{display:none}
+ .mos,.yr summary{grid-template-columns:repeat(12,var(--u));height:auto}
+ .mos .act{grid-column:1/6;grid-row:1}.log .hint{grid-column:6/13;grid-row:1;padding:0;text-align:right;font-size:13px}
+ .mos .mo{grid-row:2;height:26px;line-height:26px;font-size:12px}
+ .yr summary{padding-top:10px}.yr summary .y{grid-column:1/5;font-size:16px}
+ .log .n{grid-column:5/13;grid-row:1;padding:0;text-align:right;font-size:15px}.log .n b,:lang(en) .log .n b{min-width:0;margin-right:6px}
+ .yr summary .mo{grid-row:2;margin-top:4px;font-size:14px}
+ .yr .list{padding:10px 0 16px}
  .shelf{grid-template-columns:repeat(3,calc(var(--u)*4));margin-bottom:12px}
  .shelf li:nth-child(n+4){margin-top:-1px}
  .shot img{width:calc(var(--u)*6)}
@@ -207,6 +238,11 @@ cite{font-style:normal}
  .it{grid-template-columns:calc(var(--u)*3) minmax(0,1fr) calc(var(--u)*4);padding:.8mm 0;break-inside:avoid}
  .t{font-size:9pt;line-height:1.45}.d,.r,.y{font-size:8.2pt;line-height:1.5}
  .key::before{width:1.9mm;height:1.9mm;left:calc(var(--u)*3 - 2.9mm);top:1.9mm}
+ .mos .act,.yr .u{visibility:hidden}.log .hint{font-size:7pt}.mos .mo{font-size:7pt}
+ .yr summary{break-inside:avoid;break-after:avoid}.yr summary .y,.rec .t{font-size:9pt}.yr summary .mo{font-size:8.6pt}.rec .d{font-size:8.2pt}
+ .yr .list{padding:1.6mm 0 3.4mm}
+ .pick .log{break-inside:avoid}.log{margin-bottom:0}
+ .pick:lang(en) .it{padding:.5mm 0}.pick:lang(en) .sec{padding-top:4.2mm}.pick:lang(en) .g+.g{margin-top:2.6mm}
  .shelf{margin-bottom:3mm;break-inside:avoid}
  .m,.t a{text-decoration-thickness:.6pt}
  blockquote{padding-left:calc(var(--u)*3)}
